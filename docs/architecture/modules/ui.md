@@ -11,7 +11,7 @@ Screens, in flow order:
 | Screen | Shows | Calls |
 |---|---|---|
 | Sign-in | Product line and Google sign-in | Lovable auth |
-| Setup (one screen) | Paste material → fogged syllabus web. Pick a student (Pip / Sam cards), memory mode (Elephant in the MVP), Mischief toggle (add-on) | `ingest`, `store.createStudent`, `store.createTeachingSession` |
+| Setup (one screen) | Three AQA A-level Biology topic cards (default), or "Use my own material" → paste. Fogged syllabus web, with GCSE prior nodes lit. Student: Jo for library topics, Pip / Sam for pasted material. Memory mode, Mischief toggle (add-on) | `store.saveSyllabus` (library copy) or `ingest`, `store.createStudent`, `store.createTeachingSession` |
 | Teaching room | Chat on the left, web of ideas on the right. Header: fog ring (% uncovered), brain health bar, XP. Footer: *Take exam*, *End session*. Add-on: time slider and *Skip 3 days* | `assess`, then `student-reply` (streamed) |
 | Exam | Score (e.g. 7/10) and the question list with the student's answers, right or wrong. Clicking a wrong answer highlights the node and scrolls the chat to `traceTurnId` | `exam` |
 | Coach report | Vague moments, unexplained jargon and missed misconceptions, each linking to its turn | `coach` |

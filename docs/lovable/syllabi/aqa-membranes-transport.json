@@ -1,0 +1,65 @@
+{
+  "id": "aqa-alevel-bio-membranes-transport",
+  "title": "Cell membranes and transport",
+  "board": "AQA",
+  "qualification": "A-level Biology (7402)",
+  "specRef": "3.2.3 Transport across cell membranes (check against the current specification)",
+  "defaultPersona": "jo",
+  "contentStatus": "draft: written by Claude in its own words, needs a check by a biology teacher",
+  "priorKnowledge": [
+    { "conceptId": "gcse-diffusion", "studentText": "Diffusion is particles spreading out from a high concentration to a low concentration.", "quality": "accurate" },
+    { "conceptId": "gcse-active-transport", "studentText": "Active transport moves things against the concentration gradient and needs energy from respiration.", "quality": "accurate" },
+    { "conceptId": "gcse-osmosis", "studentText": "Osmosis is when salt or sugar moves across a membrane from where there's lots of it to where there's less.", "quality": "misconception", "misconceptionNote": "Osmosis is the movement of water, not solute, across a partially permeable membrane (from higher to lower water potential)." }
+  ],
+  "concepts": [
+    { "id": "gcse-diffusion", "label": "Diffusion (GCSE)", "prior": true, "keyFacts": ["Diffusion is the net movement of particles from a higher to a lower concentration."], "prereqs": [], "commonMisconceptions": [] },
+    { "id": "gcse-active-transport", "label": "Active transport (GCSE)", "prior": true, "keyFacts": ["Active transport moves substances against a concentration gradient using energy from respiration."], "prereqs": [], "commonMisconceptions": [] },
+    { "id": "gcse-osmosis", "label": "Osmosis (GCSE)", "prior": true, "keyFacts": ["Osmosis is the diffusion of water across a partially permeable membrane."], "prereqs": ["gcse-diffusion"], "commonMisconceptions": ["Osmosis is the movement of solute (salt or sugar)."] },
+
+    { "id": "fluid-mosaic", "label": "Fluid mosaic model", "keyFacts": [
+        "A cell membrane is a phospholipid bilayer with proteins scattered through it (mosaic) that can move sideways (fluid).",
+        "It also contains cholesterol, glycoproteins and glycolipids."],
+      "prereqs": [], "commonMisconceptions": ["The membrane is a rigid wall around the cell."] },
+    { "id": "phospholipid-bilayer", "label": "Phospholipid bilayer", "keyFacts": [
+        "Phospholipids have hydrophilic phosphate heads facing the water inside and outside the cell, and hydrophobic fatty acid tails facing inwards.",
+        "The hydrophobic core lets small non-polar or lipid-soluble molecules through but stops water-soluble ions and polar molecules."],
+      "prereqs": ["fluid-mosaic"], "commonMisconceptions": ["The membrane has holes that let anything small through."] },
+    { "id": "cholesterol", "label": "Cholesterol in membranes", "keyFacts": [
+        "Cholesterol sits between phospholipids and restricts their movement, making the membrane less fluid and more stable, especially at higher temperatures."],
+      "prereqs": ["phospholipid-bilayer"], "commonMisconceptions": ["Cholesterol in membranes is harmful, like cholesterol in blood vessels."] },
+    { "id": "simple-diffusion", "label": "Simple diffusion", "keyFacts": [
+        "Simple diffusion is the net, passive movement of molecules from a higher to a lower concentration, directly through the bilayer (for example O2 and CO2).",
+        "The rate increases with a steeper concentration gradient and larger surface area, and decreases with a thicker exchange surface."],
+      "prereqs": ["phospholipid-bilayer", "gcse-diffusion"], "commonMisconceptions": ["Molecules stop moving once concentrations are equal (they keep moving, with no net movement)."] },
+    { "id": "facilitated-diffusion", "label": "Facilitated diffusion", "keyFacts": [
+        "Polar molecules and ions that can't cross the bilayer diffuse through channel proteins (water-filled pores) or carrier proteins (which change shape).",
+        "It is passive: it goes down the concentration gradient and uses no ATP."],
+      "prereqs": ["simple-diffusion"], "commonMisconceptions": ["Using a carrier protein always needs energy."] },
+    { "id": "water-potential-osmosis", "label": "Osmosis and water potential", "keyFacts": [
+        "Osmosis is the net movement of water from a higher water potential to a lower water potential across a partially permeable membrane.",
+        "Pure water has the highest water potential, 0 kPa; adding solute lowers it (makes it more negative)."],
+      "prereqs": ["phospholipid-bilayer", "gcse-osmosis"], "commonMisconceptions": ["Osmosis is the movement of solute.", "Water moves to where the water potential is higher."] },
+    { "id": "active-transport", "label": "Active transport (A-level)", "keyFacts": [
+        "Active transport moves molecules or ions against a concentration gradient using ATP and specific carrier proteins (pumps).",
+        "ATP binding causes the carrier protein to change shape, moving the molecule across the membrane."],
+      "prereqs": ["facilitated-diffusion", "gcse-active-transport"], "commonMisconceptions": ["Active transport happens through channel proteins."] },
+    { "id": "co-transport", "label": "Co-transport (sodium-glucose)", "keyFacts": [
+        "In the ileum, Na+ is actively pumped out of epithelial cells into the blood, lowering the Na+ concentration inside the cell.",
+        "Na+ then diffuses into the cell from the lumen through a co-transporter protein, carrying glucose with it against glucose's concentration gradient; glucose then moves into the blood by facilitated diffusion."],
+      "prereqs": ["active-transport", "facilitated-diffusion"], "commonMisconceptions": ["Glucose is pumped directly using ATP by the co-transporter."] },
+    { "id": "transport-adaptations", "label": "Adaptations for rapid transport", "keyFacts": [
+        "Cells adapted for rapid transport have a large surface area (for example microvilli), many channel and carrier proteins, and, for active transport, many mitochondria to supply ATP."],
+      "prereqs": ["simple-diffusion", "active-transport"], "commonMisconceptions": ["Mitochondria are needed for diffusion."] }
+  ],
+  "examQuestions": [
+    { "id": "mt-q1", "conceptIds": ["fluid-mosaic"], "question": "Why is the membrane described as a 'fluid mosaic'?", "answer": "Phospholipids and proteins can move sideways (fluid), and proteins are scattered through the bilayer (mosaic)." },
+    { "id": "mt-q2", "conceptIds": ["phospholipid-bilayer"], "question": "Why can't ions pass directly through the phospholipid bilayer?", "answer": "The core of the bilayer is made of hydrophobic fatty acid tails, which stop charged, water-soluble ions passing through." },
+    { "id": "mt-q3", "conceptIds": ["cholesterol"], "question": "What is the role of cholesterol in a cell membrane?", "answer": "It restricts the movement of phospholipids, making the membrane less fluid and more stable." },
+    { "id": "mt-q4", "conceptIds": ["simple-diffusion"], "question": "Give two factors that increase the rate of simple diffusion.", "answer": "A steeper concentration gradient and a larger surface area (or a thinner exchange surface)." },
+    { "id": "mt-q5", "conceptIds": ["facilitated-diffusion"], "question": "How does facilitated diffusion differ from active transport?", "answer": "Facilitated diffusion is passive and goes down the concentration gradient through channel or carrier proteins without ATP; active transport goes against the gradient using ATP." },
+    { "id": "mt-q6", "conceptIds": ["water-potential-osmosis", "gcse-osmosis"], "question": "Define osmosis in terms of water potential.", "answer": "The net movement of water from a higher to a lower water potential across a partially permeable membrane." },
+    { "id": "mt-q7", "conceptIds": ["water-potential-osmosis"], "question": "What is the water potential of pure water, and what does adding solute do to it?", "answer": "Pure water is 0 kPa; adding solute lowers the water potential, making it more negative." },
+    { "id": "mt-q8", "conceptIds": ["co-transport"], "question": "Explain how glucose is absorbed against its concentration gradient in the ileum.", "answer": "Na+ is actively pumped out of the cell into the blood; Na+ then diffuses in from the lumen through a co-transporter, bringing glucose with it; glucose leaves into the blood by facilitated diffusion." },
+    { "id": "mt-q9", "conceptIds": ["transport-adaptations", "active-transport"], "question": "Why do cells that carry out a lot of active transport have many mitochondria?", "answer": "Active transport needs ATP, which mitochondria produce by aerobic respiration." }
+  ]
+}

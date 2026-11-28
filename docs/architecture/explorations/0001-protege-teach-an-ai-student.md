@@ -21,7 +21,7 @@ vague moments, unexplained jargon and the misconceptions you missed.
 - **Context:** 4-hour hackathon only vs a side project vs hackathon-then-grow → **hackathon, then grow.** Build the contained MVP for the demo, but don't paint the design into a corner.
 - **Who the "teacher" is:** a learner using the protégé effect vs a trainee teacher → **both, pitched to teachers.** The product stays broad and works for students, but the pitch leads with teachers: teaching assistants reviewing their material and experienced teachers revising theirs. Teachers are the easier sell.
 - **Vague explanations:** always stored as a wrong reading (spec) vs wrong only when a natural wrong reading exists → **wrong only if plausible.** Otherwise vague is stored as `vague`/`partial` and the student hedges. This changes Prompt 1 from the spec.
-- **Prior knowledge:** age-realistic vs blank on every syllabus concept → **blank on syllabus.** The student knows everyday life but nothing about any syllabus concept, even common ones, so the score depends only on the teaching.
+- **Prior knowledge:** age-realistic vs blank on every syllabus concept → **blank on syllabus.** *(Superseded for library topics by [change 0001](../changes/0001-built-in-a-level-syllabi-and-prior-knowledge.md) and [ADR 0007](../adr/0007-prior-knowledge-as-beliefs.md): the student starts with GCSE prior knowledge stored as beliefs. Pasted material stays blank.)* The student knows everyday life but nothing about any syllabus concept, even common ones, so the score depends only on the teaching.
 
 ## Capabilities
 

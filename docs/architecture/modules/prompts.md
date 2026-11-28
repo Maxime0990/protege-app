@@ -15,7 +15,7 @@ Owner: **Person B**
 | In | `examPhrasePrompt(persona, beliefs, question, hedge)` | `→ { system, user }` | Rephrase stored belief text only |
 | In | `graderPrompt(question, answerKey, studentAnswer)` | `→ { system, user, schema }` | Returns `{ correct, reason }` |
 | In | `coachPrompt(turns, assessorOutputs, beliefs)` | `→ { system, user, schema }` | Returns `{ vagueMoments[], jargon[], missedMisconceptions[] }` |
-| In | `personas` | `Pip, Sam` (MVP); `Alex, Dr Sceptic` (add-on) | Voice, jargon rule, concepts per turn |
+| In | `personas` | `Jo` (library topics), `Pip, Sam` (pasted material); `Alex, Dr Sceptic` (add-on) | Voice, jargon rule, concepts per turn |
 
 ## Data owned
 

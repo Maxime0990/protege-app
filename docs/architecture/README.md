@@ -19,8 +19,8 @@ theirs. The product works just as well for any student who learns by teaching.
 3. The student sits an exam using only what it believes. The teacher gets a score in which each wrong answer links back to the turn that caused it, plus a coach report on their explanations.
 
 **MVP (the contained session, which must work end to end in the demo):**
-1. **Ingest:** paste text, extract a syllabus graph of 8–15 concepts with prereqs and exam Q&A, and show it as a fogged web.
-2. **Set up:** pick a persona (Pip, 6 or Sam, 12) and start a fresh student. Memory is Elephant, so nothing is forgotten in the MVP.
+1. **Pick a topic:** three built-in AQA A-level Biology topics (nerve impulses, enzymes, membranes and transport), or paste your own material, which is extracted into 8–15 concepts. Shown as a fogged web ([change 0001](changes/0001-built-in-a-level-syllabi-and-prior-knowledge.md)).
+2. **Set up:** library topics use Jo (17, Year 12), who starts with GCSE prior knowledge stored as beliefs, including a typical misconception. Pasted material uses Pip (6) or Sam (12), starting blank. Memory is Elephant, so nothing is forgotten in the MVP.
 3. **Teach:** each turn runs two separate calls.
    - The **assessor** sees the source and writes beliefs. A vague explanation becomes a misconception only when there's a natural wrong reading.
    - The **student** sees only its beliefs. It gives a teach-back line and asks one question.
@@ -76,6 +76,8 @@ The exam is never cut; it is the pitch.
 | Syllabus graph | Ground-truth concepts extracted from the pasted material | `syllabus`, `concept` |
 | Key facts | The source-backed facts of a concept. Only the assessor, grader and coach see them | `keyFacts` |
 | Belief | What the student thinks about one concept, in its own words | `belief`, `studentText` |
+| Prior knowledge | Beliefs the student starts with on a library topic (GCSE level), possibly wrong | `source = 'prior'`; concepts with `prior: true` |
+| Library topic | A built-in syllabus shipped as static JSON | `library_id`; files in `docs/lovable/syllabi/` |
 | Web of ideas | The on-screen graph of syllabus concepts and beliefs | UI only: `IdeaWeb` |
 | Fog | A syllabus concept the student hasn't heard of yet, drawn as a grey outline | `displayQuality = 'fog'` |
 | Quality | Stored label of a belief: accurate, partial, vague, misconception, unknown-word | `quality` |
@@ -234,6 +236,12 @@ Times are for the 4-hour hackathon. Each step lists the owners (A/B/C).
    - more personas (status: )
 6. **Demo freeze (3:30–4:00):** seed 2 demo students, rehearse the 90-second script, record the backup video. Nothing new after 3:30. (status: )
 
+## Changes
+
+| # | Change | Size | Status |
+|---|---|---|---|
+| [0001](changes/0001-built-in-a-level-syllabi-and-prior-knowledge.md) | Built-in AQA A-level Biology topics, with GCSE prior knowledge as beliefs | Large | Approved 2026-11-28 |
+
 ## Human-only steps
 
 - [ ] **Lovable workspace:** confirm the credit balance, who owns the workspace, and whether auto top-up is on, so the demo doesn't stop on HTTP 402.
@@ -242,7 +250,7 @@ Times are for the 4-hour hackathon. Each step lists the owners (A/B/C).
 - [ ] **Google sign-in:** use Lovable's managed Google auth. If you switch to your own OAuth client, the Google Cloud consent screen setup is manual.
 - [ ] **Generate the UI in Google Stitch** from [design/stitch-prompt.md](../../design/stitch-prompt.md), and export it into `design/`.
 - [ ] **Review the row-level-security policies by hand** after step 0a (C). Run the two-account check with two Google accounts.
-- [ ] **Fact-check the demo material** ([demo-material.md](../lovable/demo-material.md)) before the demo.
+- [ ] **Have a biology teacher check** the three topic files in [docs/lovable/syllabi/](../lovable/syllabi/) and [demo-material.md](../lovable/demo-material.md) before the demo. They were written by Claude in its own words.
 - [ ] **Run evals P1–P4** on `/lab` and log the results (B).
 - [ ] **Demo:** decide who holds the demo account, rehearse the 90-second script on the venue network, and record the backup video.
 - [ ] **Hackathon rules:** check whether work done before the event (the docs, the Stitch designs, step 0) is allowed.

@@ -81,6 +81,50 @@ Checks (C):
 - [ ] An untaught question answers "I haven't learned that yet", with no AI call logged.
 - [ ] A taught question is graded, and its link scrolls to the right turn.
 
+## Change 0001: built-in A-level topics and prior knowledge
+
+Send this **after step 1** if you've already built it. If you haven't started yet, update
+the project knowledge first and send it right after step 1 anyway: it builds on the walking
+skeleton.
+
+```text
+Add built-in syllabus topics and student prior knowledge, following the updated project
+knowledge (sections "Words", "Student mind rules", "Data model" and "Screens"):
+
+1. Data: add beliefs.source ('prior' | 'taught', default 'taught'), and nullable
+   syllabi.library_id, syllabi.board, syllabi.spec_ref. Add 'jo' as a persona. Keep the
+   existing row-level-security policies unchanged and show me the migration.
+2. Library: ship the three JSON files in docs/lovable/syllabi/ (aqa-nerve-impulses,
+   aqa-enzymes, aqa-membranes-transport) as static data in the app. Concepts with
+   "prior": true are prior (GCSE) concepts. Use the files exactly as written; don't
+   generate or rewrite their content.
+3. Setup: lead with three topic cards (title, "AQA A-level Biology", specRef). Choosing one
+   copies it into a new syllabi row for this user (no ingest call) and creates the student
+   "Jo" (persona jo). Keep "Use my own material" as a smaller link to the existing paste
+   flow with Pip/Sam.
+4. Prior knowledge: when a student is created on a library topic, insert one belief per
+   priorKnowledge entry with source 'prior', learned_from_turn_id null, stability Infinity.
+   Add this to the student-mind rules file with unit tests: prior beliefs excluded from the
+   "uncovered" %, and studentContext returns prior beliefs as a separate list with labels and
+   studentText only (still never keyFacts).
+5. Prompts: update the assessor, student-reply and persona text from
+   docs/lovable/llm-prompts.md (assessor rule 9, the "YOU ALREADY KNEW BEFORE THIS TOPIC"
+   list, the Jo persona).
+6. Graph: prior concepts start lit in their belief colour with a small "GCSE" badge; a
+   prior misconception displays green until caught, like any misconception.
+7. Exam: if a wrong answer traces to a prior belief (no learned_from_turn_id), show
+   "From prior knowledge, never corrected" instead of the turn link.
+```
+
+Checks (C):
+- [ ] Three topic cards appear. Picking "Nerve impulses" creates Jo with 4 lit GCSE nodes, one of which is a hidden misconception (the reveal toggle shows it).
+- [ ] "What do you already know?" gets an answer from prior beliefs only, with no A-level facts.
+- [ ] Correcting "electricity like a wire" flips the GCSE node, with "+25 Bug caught".
+- [ ] On a fresh enzymes Jo, the exam's temperature question is wrong and says "From prior knowledge, never corrected".
+- [ ] The "uncovered" ring starts at 0% even though the GCSE nodes are lit.
+- [ ] Paste-your-own still works with Sam and no prior knowledge.
+- [ ] The student-reply payload still contains no keyFacts text.
+
 ## Step 2: the real teaching room
 
 ```text
@@ -154,9 +198,12 @@ Check: over about 8 accurate turns, about 2 misconceptions marked "mischief:" ap
 ## Step 6: demo freeze (nothing new after this)
 
 ```text
-Add a way to seed two demo students under my account: one fresh Sam on the brain material,
-and one Sam already taught 6 concepts with one uncaught misconception and Goldfish memory.
+Add a way to seed two demo students under my account: one fresh Jo on the nerve-impulses
+library topic, and one Jo on the enzymes topic already taught 5 concepts, with one uncaught
+misconception and Goldfish memory.
 No other changes.
 ```
+
+The demo now uses the nerve-impulses library topic with Jo (see `demo-material.md`).
 
 Checks: run the 90-second script on the demo laptop, record the backup video, and confirm credits are left for at least 3 rehearsals.

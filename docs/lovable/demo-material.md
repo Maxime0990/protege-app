@@ -1,7 +1,20 @@
-# Demo material: how neurons talk (draft, owner: person B)
+# Demo material (owner: person B)
 
-Paste the text below into Setup for the demo and the evals. It's written to give about 12
-concepts. Check the facts with someone who knows the biology before the demo.
+**Since change 0001 the demo uses the built-in library topic** [syllabi/aqa-nerve-impulses.json](syllabi/aqa-nerve-impulses.json)
+with Jo (17, Year 12). The text below is kept for the "Use my own material" path and the
+evals that use Sam.
+
+**Demo script (90 s), updated:**
+1. Pick "AQA A-level Biology: Nerve impulses". The web appears with 4 GCSE nodes already lit and 12 A-level nodes in fog.
+2. Teach vaguely: "the impulse passes across the synapse to the next neurone." Jo, who already believes impulses are "electricity in a wire", replies: "So the electricity jumps the gap like a spark?"
+3. Correct it with neurotransmitters. The node flips: **+25 Bug caught**. Reveal toggle: the GCSE "electricity in a wire" node is still a hidden bug.
+4. *Skip 3 days* (forgetting add-on): nodes fade, and Jo re-asks.
+5. Exam. Click one wrong answer: it jumps to your vague turn. Another says "From prior knowledge, never corrected".
+6. Close: "Teachers rehearse the real syllabus on a student who brings real GCSE baggage, and the exam shows exactly what landed."
+
+---
+
+Pasted-material text (for Sam). Check the facts with someone who knows the biology before the demo.
 
 ---
 

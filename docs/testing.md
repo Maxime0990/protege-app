@@ -30,6 +30,17 @@ the demo laptop. Run the relevant section after each build step. Commands get fi
 - [ ] One exam question on an *untaught* concept answers "I haven't learned that yet" with no LLM call.
 - [ ] One exam question on a taught concept is graded, and its trace link points at the right turn.
 
+## Change 0001: library topics and prior knowledge
+
+- [ ] Three AQA topic cards appear. Picking one creates Jo with lit GCSE nodes, without an `ingest` call.
+- [ ] Prior misconceptions display green until caught or revealed.
+- [ ] "What do you already know?" is answered from prior beliefs only (eval P5.1).
+- [ ] Correcting a prior misconception flips it and gives +25 XP (P5.2).
+- [ ] An exam answer that traces to a prior belief says "From prior knowledge, never corrected" (P5.3).
+- [ ] The "uncovered" % ignores GCSE nodes.
+- [ ] Paste-your-own still works, with no prior knowledge.
+- [ ] A biology teacher has checked all three topic files.
+
 ## Teaching loop (step 2)
 
 - [ ] Touched nodes change colour **before** the student reply starts streaming.

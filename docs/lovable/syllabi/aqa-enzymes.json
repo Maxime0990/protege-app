@@ -1,0 +1,67 @@
+{
+  "id": "aqa-alevel-bio-enzymes",
+  "title": "Enzymes",
+  "board": "AQA",
+  "qualification": "A-level Biology (7402)",
+  "specRef": "3.1.4.2 Many proteins are enzymes (check against the current specification)",
+  "defaultPersona": "jo",
+  "contentStatus": "draft: written by Claude in its own words, needs a check by a biology teacher",
+  "priorKnowledge": [
+    { "conceptId": "gcse-enzyme", "studentText": "Enzymes are proteins that speed up reactions in the body.", "quality": "accurate" },
+    { "conceptId": "gcse-lock-and-key", "studentText": "An enzyme has an active site that the substrate fits into exactly, like a key in a lock.", "quality": "partial" },
+    { "conceptId": "gcse-temperature", "studentText": "If it gets too hot, enzymes get killed and stop working.", "quality": "misconception", "misconceptionNote": "Enzymes are not alive, so they can't be killed: high temperature denatures them by breaking bonds in the tertiary structure, changing the active site's shape." }
+  ],
+  "concepts": [
+    { "id": "gcse-enzyme", "label": "Enzymes (GCSE)", "prior": true, "keyFacts": ["Enzymes are proteins that act as biological catalysts."], "prereqs": [], "commonMisconceptions": [] },
+    { "id": "gcse-lock-and-key", "label": "Lock and key (GCSE)", "prior": true, "keyFacts": ["The lock-and-key model says the substrate fits a rigid, complementary active site; at A-level it is replaced by induced fit."], "prereqs": ["gcse-enzyme"], "commonMisconceptions": [] },
+    { "id": "gcse-temperature", "label": "Temperature (GCSE)", "prior": true, "keyFacts": ["High temperatures denature enzymes; enzymes are molecules, not living things, so they are not 'killed'."], "prereqs": ["gcse-enzyme"], "commonMisconceptions": ["Enzymes are killed by heat."] },
+
+    { "id": "activation-energy", "label": "Activation energy", "keyFacts": [
+        "Activation energy is the minimum energy needed for a reaction to start.",
+        "Enzymes are catalysts that lower the activation energy, so reactions happen faster at body temperature, without the enzyme being used up."],
+      "prereqs": ["gcse-enzyme"], "commonMisconceptions": ["Enzymes add energy to the reaction.", "Enzymes are used up in the reaction."] },
+    { "id": "active-site", "label": "Active site and tertiary structure", "keyFacts": [
+        "The active site's shape is set by the enzyme's tertiary structure, which depends on its specific sequence of amino acids and the bonds (hydrogen, ionic, disulfide) between R-groups.",
+        "Each enzyme is specific: only a substrate with a complementary shape can bind."],
+      "prereqs": ["gcse-lock-and-key"], "commonMisconceptions": ["The active site is the same shape as the substrate (it is complementary, not identical)."] },
+    { "id": "enzyme-substrate-complex", "label": "Enzyme-substrate complex", "keyFacts": [
+        "When substrate and enzyme collide successfully, the substrate binds to the active site to form an enzyme-substrate complex.",
+        "The products are released and the enzyme is unchanged, ready to be reused."],
+      "prereqs": ["active-site"], "commonMisconceptions": ["The enzyme changes permanently after each reaction."] },
+    { "id": "induced-fit", "label": "Induced-fit model", "keyFacts": [
+        "In the induced-fit model, the active site is not rigid: it changes shape slightly as the substrate binds, moulding around it.",
+        "This puts strain on the substrate's bonds (or brings substrates close together), lowering the activation energy."],
+      "prereqs": ["enzyme-substrate-complex", "activation-energy"], "commonMisconceptions": ["The substrate changes shape to fit a rigid active site.", "Induced fit means any substrate can be made to fit."] },
+    { "id": "temperature-effect", "label": "Effect of temperature", "keyFacts": [
+        "Raising temperature gives molecules more kinetic energy, so there are more successful collisions and enzyme-substrate complexes, and the rate rises.",
+        "Above the optimum, hydrogen and ionic bonds in the tertiary structure break, the active site changes shape and the substrate no longer fits: the enzyme is denatured, which is usually irreversible."],
+      "prereqs": ["active-site", "gcse-temperature"], "commonMisconceptions": ["Enzymes are killed by heat.", "Low temperatures denature enzymes (they only slow them down)."] },
+    { "id": "ph-effect", "label": "Effect of pH", "keyFacts": [
+        "A change in pH from the optimum alters the charges on amino acid R-groups in the active site, so the substrate binds less well.",
+        "Extreme pH breaks ionic and hydrogen bonds in the tertiary structure, changing the active site's shape and denaturing the enzyme."],
+      "prereqs": ["active-site"], "commonMisconceptions": ["All enzymes work best at pH 7."] },
+    { "id": "concentration-effects", "label": "Substrate and enzyme concentration", "keyFacts": [
+        "Increasing substrate concentration increases the rate until all active sites are occupied (saturation); then enzyme concentration limits the rate.",
+        "Increasing enzyme concentration increases the rate as long as there is excess substrate."],
+      "prereqs": ["enzyme-substrate-complex"], "commonMisconceptions": ["Adding more substrate always makes the reaction faster."] },
+    { "id": "competitive-inhibition", "label": "Competitive inhibition", "keyFacts": [
+        "A competitive inhibitor has a similar shape to the substrate and binds to the active site, blocking substrate binding.",
+        "Its effect can be reduced by increasing the substrate concentration."],
+      "prereqs": ["active-site", "concentration-effects"], "commonMisconceptions": ["Competitive inhibitors destroy the enzyme."] },
+    { "id": "non-competitive-inhibition", "label": "Non-competitive inhibition", "keyFacts": [
+        "A non-competitive inhibitor binds somewhere other than the active site (an allosteric site), changing the tertiary structure and so the active site's shape.",
+        "Increasing substrate concentration does not overcome it."],
+      "prereqs": ["active-site", "competitive-inhibition"], "commonMisconceptions": ["Non-competitive inhibitors also bind to the active site."] }
+  ],
+  "examQuestions": [
+    { "id": "en-q1", "conceptIds": ["activation-energy"], "question": "How do enzymes speed up reactions?", "answer": "They lower the activation energy needed for the reaction, without being used up." },
+    { "id": "en-q2", "conceptIds": ["active-site"], "question": "Why is each enzyme specific to one substrate?", "answer": "The active site has a specific shape, set by the tertiary structure, that is complementary only to its substrate." },
+    { "id": "en-q3", "conceptIds": ["enzyme-substrate-complex"], "question": "What is an enzyme-substrate complex, and what happens to the enzyme afterwards?", "answer": "It forms when the substrate binds to the active site; the products are released and the enzyme is unchanged and reused." },
+    { "id": "en-q4", "conceptIds": ["induced-fit"], "question": "Describe the induced-fit model of enzyme action.", "answer": "The active site changes shape slightly as the substrate binds, moulding around it and putting strain on bonds, which lowers the activation energy." },
+    { "id": "en-q5", "conceptIds": ["temperature-effect", "gcse-temperature"], "question": "Explain why the rate of an enzyme reaction falls above the optimum temperature.", "answer": "Bonds in the tertiary structure break, so the active site changes shape and the substrate no longer fits: the enzyme is denatured (not killed)." },
+    { "id": "en-q6", "conceptIds": ["ph-effect"], "question": "How does a change in pH affect enzyme activity?", "answer": "It changes the charges on R-groups in the active site and can break ionic and hydrogen bonds, changing the active site's shape and denaturing the enzyme." },
+    { "id": "en-q7", "conceptIds": ["concentration-effects"], "question": "Why does the rate stop increasing at high substrate concentrations?", "answer": "All active sites are occupied (saturated), so enzyme concentration becomes the limiting factor." },
+    { "id": "en-q8", "conceptIds": ["competitive-inhibition"], "question": "How does a competitive inhibitor work, and how can its effect be reduced?", "answer": "It has a similar shape to the substrate and binds to the active site; increasing substrate concentration reduces its effect." },
+    { "id": "en-q9", "conceptIds": ["non-competitive-inhibition"], "question": "Why can't extra substrate overcome a non-competitive inhibitor?", "answer": "It binds away from the active site and changes the active site's shape, so the substrate can't bind however much is added." }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "id": "aqa-alevel-bio-nerve-impulses",
+  "title": "Nerve impulses and synaptic transmission",
+  "board": "AQA",
+  "qualification": "A-level Biology (7402)",
+  "specRef": "3.6.2.1 Nerve impulses; 3.6.2.2 Synaptic transmission (check against the current specification)",
+  "defaultPersona": "jo",
+  "contentStatus": "draft: written by Claude in its own words, needs a check by a biology teacher",
+  "priorKnowledge": [
+    { "conceptId": "gcse-neurone", "studentText": "Neurones are nerve cells that carry impulses. There are sensory, relay and motor neurones.", "quality": "accurate" },
+    { "conceptId": "gcse-reflex-arc", "studentText": "A reflex goes receptor, sensory neurone, relay neurone, motor neurone, effector, without the brain thinking about it.", "quality": "accurate" },
+    { "conceptId": "gcse-synapse", "studentText": "A synapse is a gap between neurones, and a chemical diffuses across it to pass the message on.", "quality": "accurate" },
+    { "conceptId": "gcse-impulse", "studentText": "A nerve impulse is electricity flowing down the nerve, like current in a wire.", "quality": "misconception", "misconceptionNote": "Common GCSE simplification: an impulse is a wave of depolarisation caused by ions crossing the membrane, not a current of electrons flowing along the axon." }
+  ],
+  "concepts": [
+    { "id": "gcse-neurone", "label": "Neurone (GCSE)", "prior": true, "keyFacts": ["Neurones are cells specialised to carry nerve impulses; sensory, relay and motor neurones have different roles."], "prereqs": [], "commonMisconceptions": [] },
+    { "id": "gcse-reflex-arc", "label": "Reflex arc (GCSE)", "prior": true, "keyFacts": ["A reflex arc passes from receptor to sensory, relay and motor neurones to an effector, giving a fast automatic response."], "prereqs": ["gcse-neurone"], "commonMisconceptions": [] },
+    { "id": "gcse-synapse", "label": "Synapse (GCSE)", "prior": true, "keyFacts": ["A synapse is a junction between neurones where a chemical transmitter diffuses across a gap."], "prereqs": ["gcse-neurone"], "commonMisconceptions": [] },
+    { "id": "gcse-impulse", "label": "Nerve impulse (GCSE)", "prior": true, "keyFacts": ["An impulse is a wave of electrical change across the neurone's membrane, caused by ions moving in and out, not electrons flowing along the axon."], "prereqs": ["gcse-neurone"], "commonMisconceptions": ["An impulse is a current of electrons flowing along the nerve like a wire."] },
+
+    { "id": "resting-potential", "label": "Resting potential", "keyFacts": [
+        "At rest the inside of an axon is negative relative to the outside, about -70 mV; the membrane is polarised.",
+        "A sodium-potassium pump actively moves 3 Na+ out for every 2 K+ in, using ATP.",
+        "The membrane is more permeable to K+ than Na+ (K+ leak channels), so K+ diffuses out, adding to the negative inside."],
+      "prereqs": ["gcse-neurone"], "commonMisconceptions": ["A neurone at rest has no charge, as if it is switched off.", "The resting potential is caused only by the pump, not by the membrane's permeability."] },
+    { "id": "depolarisation", "label": "Depolarisation", "keyFacts": [
+        "A stimulus opens some voltage-gated Na+ channels, so Na+ diffuses into the axon and the inside becomes less negative.",
+        "If the threshold (about -55 mV) is reached, many more voltage-gated Na+ channels open (positive feedback) and the potential rises to about +40 mV: an action potential."],
+      "prereqs": ["resting-potential"], "commonMisconceptions": ["Electrons flow along the axon to make the impulse.", "Sodium is pumped in during depolarisation (it diffuses in through channels)."] },
+    { "id": "all-or-nothing", "label": "All-or-nothing principle", "keyFacts": [
+        "If the threshold is reached an action potential always has the same size; below threshold no action potential occurs.",
+        "A stronger stimulus produces a higher frequency of action potentials, not bigger ones."],
+      "prereqs": ["depolarisation"], "commonMisconceptions": ["A stronger stimulus makes a bigger impulse."] },
+    { "id": "repolarisation", "label": "Repolarisation", "keyFacts": [
+        "At about +40 mV the voltage-gated Na+ channels close and voltage-gated K+ channels open, so K+ diffuses out and the inside becomes negative again.",
+        "The K+ channels are slow to close, so the potential briefly overshoots below resting: hyperpolarisation."],
+      "prereqs": ["depolarisation"], "commonMisconceptions": ["Sodium is pumped back out to repolarise the axon (it is mainly K+ diffusing out)."] },
+    { "id": "refractory-period", "label": "Refractory period", "keyFacts": [
+        "After an action potential, the Na+ channels cannot reopen for a short time, so another action potential cannot be generated straight away.",
+        "This makes action potentials separate (discrete), travel in one direction only, and limits how often they can fire."],
+      "prereqs": ["repolarisation"], "commonMisconceptions": ["The neurone needs a rest because it is tired or out of energy."] },
+    { "id": "propagation", "label": "Propagation along the axon", "keyFacts": [
+        "Na+ entering at one region causes local currents that depolarise the next region of membrane, so the action potential travels as a wave of depolarisation.",
+        "The region behind is refractory, so the wave moves forward only."],
+      "prereqs": ["depolarisation", "refractory-period", "gcse-impulse"], "commonMisconceptions": ["The same ions travel all the way along the axon carrying the message."] },
+    { "id": "saltatory-conduction", "label": "Myelination and saltatory conduction", "keyFacts": [
+        "In myelinated axons, Schwann cells wrap the axon in a myelin sheath that insulates it.",
+        "Depolarisation happens only at gaps called nodes of Ranvier, so the action potential jumps from node to node (saltatory conduction), which is much faster."],
+      "prereqs": ["propagation"], "commonMisconceptions": ["The impulse travels through the myelin itself.", "Myelin carries the electricity like the plastic around a wire."] },
+    { "id": "conduction-speed", "label": "Factors affecting speed", "keyFacts": [
+        "Conduction is faster in myelinated axons, in axons with a larger diameter (less resistance to ion flow), and at higher temperatures up to a point (faster diffusion, until proteins denature)."],
+      "prereqs": ["saltatory-conduction"], "commonMisconceptions": ["A longer neurone conducts faster."] },
+    { "id": "synaptic-transmission", "label": "Cholinergic synaptic transmission", "keyFacts": [
+        "An action potential arriving at the presynaptic knob opens voltage-gated Ca2+ channels, and Ca2+ diffuses in.",
+        "This makes vesicles fuse with the presynaptic membrane and release acetylcholine into the synaptic cleft by exocytosis.",
+        "Acetylcholine diffuses across the cleft and binds to receptors on the postsynaptic membrane, opening Na+ channels; if threshold is reached, a new action potential starts."],
+      "prereqs": ["propagation", "gcse-synapse"], "commonMisconceptions": ["The electrical impulse jumps across the synapse like a spark.", "The neurotransmitter enters the next neurone and travels along it."] },
+    { "id": "acetylcholinesterase", "label": "Acetylcholinesterase", "keyFacts": [
+        "Acetylcholinesterase hydrolyses acetylcholine into choline and ethanoic acid (acetate), which diffuse back into the presynaptic knob to be recycled.",
+        "This removes acetylcholine from the receptors so the postsynaptic neurone is not stimulated continuously."],
+      "prereqs": ["synaptic-transmission"], "commonMisconceptions": ["The neurotransmitter is simply used up by the next neurone."] },
+    { "id": "summation", "label": "Summation", "keyFacts": [
+        "One presynaptic impulse may not release enough neurotransmitter to reach threshold.",
+        "Spatial summation: several presynaptic neurones release neurotransmitter together. Temporal summation: one presynaptic neurone fires many times in quick succession."],
+      "prereqs": ["synaptic-transmission", "all-or-nothing"], "commonMisconceptions": ["Every impulse that reaches a synapse always triggers the next neurone."] },
+    { "id": "inhibitory-synapses", "label": "Inhibitory synapses", "keyFacts": [
+        "Some neurotransmitters open Cl- channels (Cl- diffuses in) and K+ channels (K+ diffuses out) on the postsynaptic membrane, hyperpolarising it.",
+        "This makes an action potential less likely, because more depolarisation is needed to reach threshold."],
+      "prereqs": ["synaptic-transmission"], "commonMisconceptions": ["Inhibitory synapses work by stopping the neurotransmitter being released."] }
+  ],
+  "examQuestions": [
+    { "id": "ni-q1", "conceptIds": ["resting-potential"], "question": "How is the resting potential of an axon maintained?", "answer": "The sodium-potassium pump actively moves 3 Na+ out for every 2 K+ in, and the membrane is more permeable to K+, which diffuses out, so the inside stays negative (about -70 mV)." },
+    { "id": "ni-q2", "conceptIds": ["depolarisation"], "question": "What happens to the axon membrane when an action potential is generated?", "answer": "Voltage-gated Na+ channels open and Na+ diffuses in; once threshold is reached more channels open, and the inside becomes positive (about +40 mV)." },
+    { "id": "ni-q3", "conceptIds": ["all-or-nothing"], "question": "How does the nervous system tell a strong stimulus from a weak one?", "answer": "A stronger stimulus produces a higher frequency of action potentials; each action potential is the same size (all-or-nothing)." },
+    { "id": "ni-q4", "conceptIds": ["repolarisation"], "question": "Explain how the membrane repolarises after an action potential.", "answer": "Na+ channels close and voltage-gated K+ channels open, so K+ diffuses out and the inside becomes negative again, briefly overshooting (hyperpolarisation)." },
+    { "id": "ni-q5", "conceptIds": ["refractory-period"], "question": "Give two consequences of the refractory period.", "answer": "Action potentials are discrete (separate) and travel in one direction only; it also limits the frequency of impulses." },
+    { "id": "ni-q6", "conceptIds": ["propagation", "gcse-impulse"], "question": "Is a nerve impulse an electric current flowing along the axon? Explain.", "answer": "No: it is a wave of depolarisation, where ions crossing the membrane at one region cause local currents that depolarise the next region." },
+    { "id": "ni-q7", "conceptIds": ["saltatory-conduction", "conduction-speed"], "question": "Why do myelinated axons conduct impulses faster, and what else increases conduction speed?", "answer": "Myelin insulates the axon so depolarisation only happens at the nodes of Ranvier and the impulse jumps between them (saltatory conduction); a larger axon diameter and a higher temperature (up to a point) also increase speed." },
+    { "id": "ni-q8", "conceptIds": ["synaptic-transmission"], "question": "Describe how an impulse crosses a cholinergic synapse.", "answer": "Ca2+ enters the presynaptic knob, vesicles release acetylcholine by exocytosis, it diffuses across the cleft and binds to receptors on the postsynaptic membrane, opening Na+ channels." },
+    { "id": "ni-q9", "conceptIds": ["acetylcholinesterase"], "question": "What is the role of acetylcholinesterase?", "answer": "It hydrolyses acetylcholine into choline and ethanoic acid so the postsynaptic membrane isn't stimulated continuously; the products are recycled." },
+    { "id": "ni-q10", "conceptIds": ["summation", "inhibitory-synapses"], "question": "Explain how summation and inhibitory synapses affect whether a postsynaptic neurone fires.", "answer": "Summation (spatial or temporal) adds up neurotransmitter so threshold is reached; inhibitory synapses hyperpolarise the membrane, making threshold harder to reach." }
+  ]
+}

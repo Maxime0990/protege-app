@@ -64,6 +64,7 @@ None stored. It defines the shared types `Concept`, `Syllabus`, `Belief`, `Quali
    - every concept has at least one exam question, otherwise warn
    - each concept may carry `commonMisconceptions[]` (used by Mischief)
 10. **Display quality:** an uncaught `misconception` displays as `accurate` unless the reveal toggle is on. A concept with no belief displays as `fog`.
+11. **Prior knowledge** ([change 0001](../changes/0001-built-in-a-level-syllabi-and-prior-knowledge.md)): on a library topic, `priorBeliefs(syllabus)` creates one belief per `priorKnowledge` entry with `source = 'prior'`, `learnedFromTurnId = null` and `stability = Infinity`. `studentContext` returns them as a separate `prior` list (labels and studentText only). "Uncovered %" counts only non-prior concepts. A trace to a prior belief returns `traceTurnId = null` with `traceSource = 'prior'`.
 
 ## Depends on
 

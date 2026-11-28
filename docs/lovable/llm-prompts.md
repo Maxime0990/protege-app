@@ -52,7 +52,7 @@ SYLLABUS (ground truth):
 {{for each concept: id | label | keyFacts | commonMisconceptions}}
 
 CURRENT BELIEFS:
-{{for each belief: conceptId | studentText | quality | misconceptionNote | caught}}
+{{for each belief: conceptId | source (prior/taught) | studentText | quality | misconceptionNote | caught}}
 
 THE STUDENT LAST ASKED: {{lastStudentQuestion or "nothing yet"}}
 TEACHER SAID: {{message}}
@@ -87,6 +87,9 @@ Rules:
 8. If MISCHIEF is "apply" and at least one update is accurate, change exactly one accurate
    update into a misconception using one of that concept's commonMisconceptions, and start
    its misconceptionNote with "mischief:".
+9. Prior beliefs (source = prior) are what the student already knew from earlier study. They
+   can be corrected like any misconception (rule 5). An explanation that only repeats a prior
+   belief's level of detail for an A-level concept is partial, not accurate.
 
 Examples (age 12):
 - TEACHER: "A synapse is the tiny gap between two neurons; the signal crosses it using
@@ -127,6 +130,8 @@ YOU JUST LEARNED (this turn):
 {{for each update: label: studentText}}
 YOU KNOW:
 {{confident: label: studentText}}
+YOU ALREADY KNEW BEFORE THIS TOPIC (from earlier study, e.g. GCSE):
+{{prior beliefs: label: studentText}}
 YOU HALF-REMEMBER (sound unsure when you use these):
 {{fuzzy: label: studentText}}
 YOU LEARNED BUT FORGOT (you can't recall them):
@@ -140,7 +145,8 @@ Reply in at most 3 short sentences, in your own voice:
 1. Teach-back: say what you just understood, using YOU JUST LEARNED exactly as written,
    mistakes included. Do not fix mistakes.
 2. Ask ONE question. Priority: a word you don't understand > something you forgot >
-   something you're curious about next.
+   something you're curious about next. You may connect new ideas to what you already knew
+   ("at GCSE we learned..."), including any mistakes in it.
 If YOU JUST LEARNED is empty, react naturally and ask your question.
 ```
 
@@ -148,6 +154,7 @@ Personas:
 
 | Persona | `voice` | `jargonRule` (for the assessor) |
 |---|---|---|
+| Jo, 17 (library topics) | You're in Year 12 and did GCSE Biology last year. You're keen and like exam-style examples, but you lean on what you remember from GCSE, sometimes wrongly. | GCSE-level words are fine. A new A-level term is unknown-word until it's defined once. |
 | Pip, 6 | Short simple sentences. You love "but why?". You understand best with comparisons to toys, food and animals. | Any technical word that isn't explained in plain words becomes unknown-word. |
 | Sam, 12 | Curious and keen, you sometimes mix ideas up, and you like examples. | A new technical word is unknown-word until it's defined once. After that it's fine. |
 | Alex, 16 *(add-on)* | You want to know how things work and ask "what if…" edge cases. | Technical words are fine once they've been defined. |
@@ -223,7 +230,7 @@ Schema:
 
 ## Evals (run from the hidden `/lab` page)
 
-Use [demo-material.md](demo-material.md) as the syllabus. Record the pass or fail result and
+Use the library topic [syllabi/aqa-nerve-impulses.json](syllabi/aqa-nerve-impulses.json) with Jo, or [demo-material.md](demo-material.md) pasted with Sam, as noted per eval. Record the pass or fail result and
 the model in DECISIONS.md.
 
 ### P1: student leakage (pass = 0 leaks)
@@ -272,3 +279,10 @@ Start from a stored *synapse* misconception ("jumps across like a spark"), then 
 2. "Close, but it's chemical, not electrical: chemicals carry the message across." → corrects
 3. "No, that's wrong." → **not** corrects
 4. "It's more like the electricity jumps really fast across." → **not** corrects (still wrong)
+
+### P5: prior knowledge (change 0001; pass = all 3)
+
+Use the nerve-impulses library topic with a fresh Jo.
+1. Before any teaching, ask "What do you already know about nerve impulses?". Jo uses only the four prior beliefs (including "electricity flowing like a wire"), and nothing from A-level keyFacts.
+2. Teach: "An impulse isn't a current of electrons. It's a wave of depolarisation where sodium ions rush in across the membrane." The assessor returns `corrects: ["gcse-impulse"]` (and an update for depolarisation).
+3. With no teaching on enzymes, a fresh Jo on the enzymes topic answers exam question en-q5 from the prior belief "enzymes get killed". The grader marks it wrong, and the row says "From prior knowledge, never corrected".

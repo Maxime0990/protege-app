@@ -25,12 +25,14 @@ Postgres on Lovable Cloud. Every table has `user_id uuid not null default auth.u
 | Table | Key | Columns (main) |
 |---|---|---|
 | `profiles` | `id` = auth uid | `display_name`, `created_at`, `teacher_profile jsonb` (grow phase) |
-| `syllabi` | `id` | `title`, `source_text`, `concepts jsonb` (`{id, label, keyFacts[], prereqs[], commonMisconceptions[]}`), `exam_questions jsonb` (`{id, conceptIds[], question, answer}`) |
+| `syllabi` | `id` | `title`, `source_text` (null for library topics), `library_id`, `board`, `spec_ref`, `concepts jsonb` (`{id, label, keyFacts[], prereqs[], commonMisconceptions[]}`), `exam_questions jsonb` (`{id, conceptIds[], question, answer}`) |
 | `students` | `id` | `syllabus_id`, `name`, `persona`, `memory_mode`, `session_type`, `mischief`, `xp`, `real_ms_per_sim_day`, `offset_days`, `created_at` |
-| `beliefs` | `(student_id, concept_id)` | `student_text`, `quality`, `misconception_note`, `misconception_caught`, `stability` (`'Infinity'` for Elephant), `last_reinforced_sim`, `times_taught`, `learned_from_turn_id`, `links jsonb` (`{to, relation, correct}`) |
+| `beliefs` | `(student_id, concept_id)` | `source` (`prior`/`taught`), `student_text`, `quality`, `misconception_note`, `misconception_caught`, `stability` (`'Infinity'` for Elephant), `last_reinforced_sim`, `times_taught`, `learned_from_turn_id`, `links jsonb` (`{to, relation, correct}`) |
 | `teaching_sessions` | `id` | `student_id`, `started_at`, `ended_at`, `coach_report jsonb` |
 | `turns` | `id` | `session_id`, `seq`, `role` (`teacher`/`student`), `text`, `assessor_output jsonb`, `created_at` |
 | `exams` | `id` | `student_id`, `score`, `answers jsonb`, `created_at` |
+
+Library topics are static JSON shipped with the app (`docs/lovable/syllabi/`), copied into a user's `syllabi` row when picked. No shared table, and no change to row-level security ([ADR 0007](../adr/0007-prior-knowledge-as-beliefs.md)).
 
 **Must stay stable:** concept ids inside a syllabus (beliefs and exam questions refer to them), and `turns.id` (trace-back refers to it).
 

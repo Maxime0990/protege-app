@@ -9,8 +9,10 @@ reasoning lives in the repo under `docs/architecture/`. The AI prompt texts are 
 ## What we're building
 
 Protégé is a web app where you teach an AI student, and its exam score is your grade. A
-teacher (a TA, a school teacher, or a student learning by teaching) pastes study material.
-They teach an AI student of a chosen age in a chat. Beside the chat, a live "web of ideas"
+teacher (a TA, a school teacher, or a student learning by teaching) picks a built-in
+syllabus topic (MVP: three AQA A-level Biology topics) or pastes their own material. They
+teach an AI student in a chat. On built-in topics the student is Jo, 17, a Year 12 who did
+GCSE Biology and arrives with GCSE-level prior knowledge, including a typical misconception. Beside the chat, a live "web of ideas"
 graph shows what the student believes. The student then sits an exam answering **only from
 what it was taught**, and every wrong answer links back to the chat turn that caused it. A
 coach report ends the session.
@@ -23,9 +25,11 @@ isn't needed.
 - **Teacher:** the signed-in human user.
 - **Student:** the AI being taught, never a real person.
 - **Teaching session:** one sitting of teaching. In code it's `teaching_sessions` / `TeachingSession`, never bare `session`, which means the auth session.
-- **Syllabus:** concepts extracted from the material, each with `keyFacts`, `prereqs`, `commonMisconceptions` and exam questions.
+- **Syllabus:** the concepts of a topic, each with `keyFacts`, `prereqs`, `commonMisconceptions` and exam questions. It comes from a built-in **library topic** (`library_id`) or is extracted from pasted material.
+- **Prior concept / prior knowledge:** a concept marked `prior: true` (GCSE level) and the belief the student starts with about it (`source = 'prior'`). It is written in the student's voice and may be a misconception.
 - **Belief:** what the student thinks about one concept, in its own words (`studentText`), plus a `quality`: `accurate`, `partial`, `vague`, `misconception` or `unknown-word`.
 - **Assessor:** the server-side AI call that sees the syllabus and writes beliefs.
+- **Library topic:** a built-in syllabus shipped as static JSON (`docs/lovable/syllabi/*.json`).
 - **Student reply:** the server-side AI call that speaks as the student, from beliefs only.
 - **Grader:** the AI call that marks exam answers.
 - **Trace-back:** the link from a wrong exam answer to the turn that caused it.
@@ -60,9 +64,11 @@ These must hold however you implement them.
   - < 0.2 → `forgotten`
 - **Reinforce** (the teacher re-explains correctly): `stability *= 2`, `lastReinforcedSim = simNow`, `timesTaught += 1`.
 - **New belief:** `stability = S₀`, `learnedFromTurnId = this turn`.
-- **Correction:** set `misconceptionCaught = true` and `quality = accurate`, and move `learnedFromTurnId` to the correcting turn.
+- **Correction:** set `misconceptionCaught = true` and `quality = accurate`, and move `learnedFromTurnId` to the correcting turn. This works the same for prior misconceptions (+25 XP).
+- **Prior knowledge:** when a student is created on a library topic, insert one belief per `priorKnowledge` entry with `source = 'prior'`, `learnedFromTurnId = null` and `stability = Infinity` (it doesn't fade in the MVP). All other beliefs have `source = 'taught'`. Pasted material has no prior knowledge.
+- **Uncovered %** counts only non-prior concepts that have a belief. Prior concepts are drawn already lit, with a small "GCSE" badge.
 - **Display:** an uncaught `misconception` *displays* as accurate (green) unless the "Reveal hidden misconceptions" toggle is on. A concept with no belief displays as fog.
-- **Exam trace-back:** `traceTurnId` = the `learnedFromTurnId` of the worst-quality linked belief.
+- **Exam trace-back:** `traceTurnId` = the `learnedFromTurnId` of the worst-quality linked belief. If that belief is prior (`learnedFromTurnId = null`), the row says "From prior knowledge, never corrected" instead of a turn link.
 - **XP:**
   - +10 for a new accurate concept
   - +25 for a misconception caught while teaching
@@ -79,18 +85,24 @@ Every table has `user_id uuid not null default auth.uid()` and the row-level sec
 | Table | Contents |
 |---|---|
 | `profiles` | `id` = auth uid, `display_name` |
-| `syllabi` | `title`, `source_text`, `concepts` jsonb (`{id, label, keyFacts[], prereqs[], commonMisconceptions[]}`), `exam_questions` jsonb (`{id, conceptIds[], question, answer}`) |
-| `students` | `syllabus_id`, `name`, `persona` (`pip`, `sam`, …), `memory_mode`, `mischief` bool, `xp`, `real_ms_per_sim_day`, `offset_days`, `created_at` |
-| `beliefs` | primary key (`student_id`, `concept_id`), `student_text`, `quality`, `misconception_note`, `misconception_caught`, `stability`, `last_reinforced_sim`, `times_taught`, `learned_from_turn_id`, `links` jsonb (`{to, relation, correct}`) |
+| `syllabi` | `title`, `source_text` (null for library topics), `library_id`, `board`, `spec_ref` (nullable), `concepts` jsonb (`{id, label, prior?, keyFacts[], prereqs[], commonMisconceptions[]}`), `exam_questions` jsonb (`{id, conceptIds[], question, answer}`) |
+| `students` | `syllabus_id`, `name`, `persona` (`jo` for library topics; `pip`, `sam` for pasted material), `memory_mode`, `mischief` bool, `xp`, `real_ms_per_sim_day`, `offset_days`, `created_at` |
+| `beliefs` | primary key (`student_id`, `concept_id`), `source` (`prior` or `taught`), `student_text`, `quality`, `misconception_note`, `misconception_caught`, `stability`, `last_reinforced_sim`, `times_taught`, `learned_from_turn_id`, `links` jsonb (`{to, relation, correct}`) |
 | `teaching_sessions` | `student_id`, `started_at`, `ended_at`, `coach_report` jsonb |
 | `turns` | `session_id`, `seq`, `role` (`teacher` or `student`), `text`, `assessor_output` jsonb, `created_at` |
 | `exams` | `student_id`, `score`, `answers` jsonb (`{qId, studentAnswer, correct, conceptIds, bucket, traceTurnId}`), `created_at` |
 
 Concept ids and turn ids must stay stable, because beliefs and trace-back point at them.
 
+**Library topics are static data, not a table.** Ship the JSON files from
+`docs/lovable/syllabi/` with the app. Picking one copies it into a new `syllabi` row owned by
+the user, and creating the student inserts its prior beliefs. The files' `priorKnowledge`
+belongs to the student's beliefs only. Their `keyFacts`, `commonMisconceptions` and answers
+follow rule 1 like any syllabus.
+
 ## Server functions (contract; choose the mechanism)
 
-- **`ingest`** `{title, text}` → extraction → validate (8–15 concepts, unique ids, prereqs only known ids, no cycles) → save → `{syllabusId, syllabus, warnings}`.
+- **`ingest`** `{title, text}` (pasted material only; library topics skip it) → extraction → validate (8–15 concepts, unique ids, prereqs only known ids, no cycles) → save → `{syllabusId, syllabus, warnings}`.
 - **`assess`** `{sessionId, message}` → saves the teacher turn → assessor → writes beliefs → `{turnId, updates, corrects, newLinks, jargon, xpDelta}`. The UI redraws the graph from this response **before** asking for the student reply.
 - **`student-reply`** `{sessionId}` → builds the prompt from beliefs only → **streams** the reply → saves the student turn when the stream ends.
 - **`exam`** `{studentId}` → code-gated answers, then the grader → saves → `{examId, score, answers}`.
@@ -102,8 +114,9 @@ Creating a student or a teaching session is a plain insert from the client.
 
 1. **Sign-in:** Google only.
 2. **Setup** (one page):
-   - paste material → fogged graph preview
-   - pick a student (Pip, 6 or Sam, 12)
+   - **pick a topic:** three cards for the AQA A-level Biology library topics (board and spec reference shown), plus a smaller "Use my own material" link to paste text
+   - fogged graph preview, with prior (GCSE) nodes already lit
+   - student: Jo (17, Year 12) for library topics; Pip (6) or Sam (12) for pasted material
    - memory mode
    - Mischief toggle
 3. **Teaching room:** chat on the left, the web of ideas on the right (a force-directed graph).
