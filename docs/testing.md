@@ -55,6 +55,9 @@ the demo laptop. Run the relevant section after each build step. Commands get fi
 - [ ] The score matches the number of correct rows.
 - [ ] Clicking a wrong answer highlights the node and scrolls the chat to the causing turn.
 - [ ] A misconception found only in the exam earns no XP.
+- [ ] A prior-knowledge error shows "From prior knowledge, never corrected" with no link.
+- [ ] Untaught, forgotten and unknown-word rows show their own chips, with no AI call for them.
+- [ ] A retake earns XP only for points above the best previous score.
 
 ## Coach report (step 4)
 

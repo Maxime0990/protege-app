@@ -13,7 +13,7 @@ Screens, in flow order:
 | Sign-in | Product line and Google sign-in | Lovable auth |
 | Setup (one screen) | Three AQA A-level Biology topic cards (default), or "Use my own material" → paste. Fogged syllabus web, with GCSE prior nodes lit. Student: Jo for library topics, Pip / Sam for pasted material. Memory mode, Mischief toggle (add-on) | `store.saveSyllabus` (library copy) or `ingest`, `store.createStudent`, `store.createTeachingSession` |
 | Teaching room | Chat on the left, web of ideas on the right. Header: fog ring (% uncovered), brain health bar, XP. Footer: *Take exam*, *End session*. Add-on: time slider and *Skip 3 days* | `assess`, then `student-reply` (streamed) |
-| Exam | Score (e.g. 7/10) and the question list with the student's answers, right or wrong. Clicking a wrong answer highlights the node and scrolls the chat to `traceTurnId` | `exam` |
+| Exam | Score with a summary of where errors came from. One row per question with the student's answer and a chip: Correct, Wrong, Never taught, Forgot, Doesn't know the word. Wrong rows link to the causing turn (opening the node's belief panel), or say "From prior knowledge, never corrected". Expandable answer key and grader reason (the teacher's view only). Filters, "Teach again", retakes with "Previous: N/10" | `exam` |
 | Coach report | Vague moments, unexplained jargon and missed misconceptions, each linking to its turn | `coach` |
 
 ## Data owned

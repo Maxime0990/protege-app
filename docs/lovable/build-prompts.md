@@ -186,16 +186,65 @@ Checks (C):
 
 ## Step 3: full exam screen
 
+*Updated 2026-11-28 for builds that already have change 0001 and step 2. Short version to send:
+"Read docs/lovable/build-prompts.md and do Step 3 exactly as written. Don't start Step 4."*
+
 ```text
-Build the Exam results screen: big score, one row per question with the student's answer,
-a status chip (Correct / Wrong / Never taught / Forgot) and for wrong rows a "Show where this
-came from" link that opens the Teaching room, highlights the concept's node and scrolls the
-chat to traceTurnId. A misconception exposed only by the exam earns no XP.
+Build Step 3, the full Exam results screen, on top of what exists now. Keep the existing
+`exam` server function and its code gating (canned answers with no AI call for missing,
+unknown-word and forgotten concepts); don't change the AI prompts, the database or the
+Teaching room except where item 6 says so. If a simpler exam screen exists from step 1 or
+change 0001, replace it with this one and keep the "From prior knowledge" behaviour.
+
+Design: there is no Stitch export for this screen. Reuse the tokens, fonts and card style
+from design/code.html (Inter for UI, Nunito for the student's answers). Red (#D64545) is
+used ONLY here, for wrong answers.
+
+1. Header: a big score ("7 / 10"), the student's name and topic, and a one-line summary:
+   "N answers trace back to your explanations, M to prior knowledge, K were never taught."
+2. One row per exam question: the question, the student's answer in its own words (Nunito),
+   and one status chip:
+   - Correct (green)
+   - Wrong (red)
+   - Never taught (grey): bucket missing
+   - Forgot (grey): bucket forgotten
+   - Doesn't know the word (purple): bucket unknown-word
+   Canned answers ("I haven't learned that yet.", "I forget.") count as not correct.
+3. Wrong rows show where the error came from:
+   - if it traces to a turn: a "Show where this came from" link (item 6);
+   - if it traces to a prior belief: "From prior knowledge, never corrected" with a GCSE tag
+     and no link.
+   Never-taught and forgot rows show a short hint ("You didn't teach this" / "Jo learned
+   this but forgot it") instead of a link.
+4. Expand a row to see the answer key and the grader's short reason. Label it "Answer key"
+   so it's clearly the teacher's view; the student never sees it.
+5. Filters above the list: All, Wrong, Never taught, From prior knowledge.
+6. "Show where this came from": opens the Teaching room, highlights the concept's node,
+   opens its belief panel (from step 2) and scrolls the chat to traceTurnId with a brief
+   highlight on that turn.
+7. XP: the first exam earns +10 per correct answer. A retake earns +10 only for each point
+   above the student's best previous score, so retakes can't farm XP. A misconception
+   exposed only by the exam earns no XP. Show the XP gained on this screen. Put this rule in
+   the student-mind rules file with a unit test.
+8. Buttons: "Teach again" (back to the Teaching room with the same student, so the teacher
+   can fix what went wrong) and "See coach report" (shown but disabled with "Coming next"
+   until step 4 exists). A student can sit the exam again; each attempt is saved, and this
+   screen shows the latest, with "Previous: 5/10" if there was one.
+
+When done, list the files you changed and confirm the exam's gating and the AI prompts are
+unchanged.
 ```
 
 Checks (C):
-- [ ] The score equals the number of correct rows.
-- [ ] Every wrong row's link lands on the turn that caused it.
+- [ ] The score equals the number of Correct rows, and canned answers are never marked correct.
+- [ ] Every wrong row that traces to a turn opens the Teaching room on the right node, with its belief panel open and the chat scrolled to that turn.
+- [ ] On a fresh enzymes Jo, the temperature question is Wrong with "From prior knowledge, never corrected" and no link.
+- [ ] Untaught questions show "Never taught", and no AI call is logged for them.
+- [ ] A Pip question whose concept is a purple unknown word shows "Doesn't know the word".
+- [ ] Expanding a row shows the answer key and the grader's reason, and the student-reply payload still has no answers (re-check `/lab` or the server log).
+- [ ] The first exam gives +10 XP per correct answer. A retake with the same score gives 0 XP and one point better gives +10. Each attempt is saved, and the screen shows "Previous: N/10".
+- [ ] Red appears only on Wrong chips, and the screen uses the same fonts and colours as the Teaching room.
+- [ ] "Teach again" returns to the same student with the chat intact.
 
 ## Step 4: coach report
 

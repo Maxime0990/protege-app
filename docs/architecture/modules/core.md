@@ -54,7 +54,7 @@ None stored. It defines the shared types `Concept`, `Syllabus`, `Belief`, `Quali
    - +10 for a new accurate concept
    - +25 for a misconception caught in teaching
    - +5 for re-teaching a fuzzy or forgotten concept
-   - +10 × each exam point
+   - +10 × each exam point on the first exam; a retake earns +10 only per point above the best previous score
    - nothing for a misconception exposed only by the exam
 9. **Syllabus validation:**
    - 8–15 concepts, otherwise warn

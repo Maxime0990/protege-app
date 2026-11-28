@@ -73,7 +73,7 @@ These must hold however you implement them.
   - +10 for a new accurate concept
   - +25 for a misconception caught while teaching
   - +5 for re-teaching a fuzzy or forgotten concept
-  - +10 for each correct exam answer
+  - +10 for each correct exam answer on the first exam; a retake earns +10 only per point above the best previous score
   - 0 for errors exposed only by the exam
 - **Mischief** (toggle): when on and a code roll < 0.25, the assessor turns one accurate update into a classic misconception from `commonMisconceptions`.
 - **Frontier:** untaught concepts whose prereqs are all taught.
