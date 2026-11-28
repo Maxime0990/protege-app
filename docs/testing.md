@@ -39,6 +39,7 @@ the demo laptop. Run the relevant section after each build step. Commands get fi
 - [ ] An exam answer that traces to a prior belief says "From prior knowledge, never corrected" (P5.3).
 - [ ] The "uncovered" % ignores GCSE nodes.
 - [ ] Paste-your-own still works, with no prior knowledge.
+- [ ] Pasting `docs/lovable/sample-lesson-notes-nerve-impulses.md` gives 8–15 concepts that match the lesson's sections.
 - [ ] A biology teacher has checked all three topic files.
 
 ## Teaching loop (step 2)

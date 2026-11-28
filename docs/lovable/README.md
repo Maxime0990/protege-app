@@ -9,7 +9,9 @@ true ([ADR 0006](../architecture/adr/0006-lovable-decides-implementation.md)).
 | [knowledge.md](knowledge.md) | Paste into Lovable → Project settings → Knowledge. Lovable keeps it in context for every prompt | A, once |
 | [build-prompts.md](build-prompts.md) | The prompts to send, in order, each with checks to tick before moving on | A sends, C checks |
 | [llm-prompts.md](llm-prompts.md) | The AI prompt texts the app uses, plus evals P1–P4 | B owns and tunes |
-| [demo-material.md](demo-material.md) | The brain-biology text for the demo and the evals | B |
+| [demo-material.md](demo-material.md) | The demo script, plus a short brain-biology text for the paste path and the evals | B |
+| [syllabi/](syllabi/) | The three built-in AQA A-level Biology topics (change 0001) | B writes, a teacher checks |
+| [sample-lesson-notes-nerve-impulses.md](sample-lesson-notes-nerve-impulses.md) | Sample Year 12 lesson notes in a teacher's format, for the "use my own material" demo moment. Clearly labelled as sample | B |
 | [../../design/stitch-prompt.md](../../design/stitch-prompt.md) | Prompts to generate the UI in Google Stitch. Exports go in `design/` | A, before step 2 |
 
 ## How to start

@@ -10,7 +10,8 @@ evals that use Sam.
 3. Correct it with neurotransmitters. The node flips: **+25 Bug caught**. Reveal toggle: the GCSE "electricity in a wire" node is still a hidden bug.
 4. *Skip 3 days* (forgetting add-on): nodes fade, and Jo re-asks.
 5. Exam. Click one wrong answer: it jumps to your vague turn. Another says "From prior knowledge, never corrected".
-6. Close: "Teachers rehearse the real syllabus on a student who brings real GCSE baggage, and the exam shows exactly what landed."
+6. *(10 s)* "Or bring your own lesson": paste [sample-lesson-notes-nerve-impulses.md](sample-lesson-notes-nerve-impulses.md) into "Use my own material", and a new fogged web of about 10 concepts appears. Don't teach it live.
+7. Close: "Teachers rehearse the real syllabus on a student who brings real GCSE baggage, and the exam shows exactly what landed."
 
 ---
 

@@ -250,7 +250,7 @@ Times are for the 4-hour hackathon. Each step lists the owners (A/B/C).
 - [ ] **Google sign-in:** use Lovable's managed Google auth. If you switch to your own OAuth client, the Google Cloud consent screen setup is manual.
 - [ ] **Generate the UI in Google Stitch** from [design/stitch-prompt.md](../../design/stitch-prompt.md), and export it into `design/`.
 - [ ] **Review the row-level-security policies by hand** after step 0a (C). Run the two-account check with two Google accounts.
-- [ ] **Have a biology teacher check** the three topic files in [docs/lovable/syllabi/](../lovable/syllabi/) and [demo-material.md](../lovable/demo-material.md) before the demo. They were written by Claude in its own words.
+- [ ] **Have a biology teacher check** the three topic files in [docs/lovable/syllabi/](../lovable/syllabi/), [demo-material.md](../lovable/demo-material.md) and the [sample lesson notes](../lovable/sample-lesson-notes-nerve-impulses.md) before the demo. They were written by Claude in its own words.
 - [ ] **Run evals P1–P4** on `/lab` and log the results (B).
 - [ ] **Demo:** decide who holds the demo account, rehearse the 90-second script on the venue network, and record the backup video.
 - [ ] **Hackathon rules:** check whether work done before the event (the docs, the Stitch designs, step 0) is allowed.
