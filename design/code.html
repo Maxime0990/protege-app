@@ -1,0 +1,544 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teaching Room — Protégé</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'understood': '#2E9E6B',
+        'understood-tint': '#C0FFD7',
+        'understood-text': '#005232',
+        'partial': '#E0A030',
+        'partial-tint': '#FFEEDB',
+        'partial-text': '#614000',
+        'unknown': '#7A5AF8',
+        'unknown-tint': '#F4EEFF',
+        'unknown-text': '#320099',
+        'fog': '#90918F',
+        'fog-tint': '#F1F1EF',
+        'wrong': '#D64545',
+        'wrong-tint': '#FFEDEB',
+        'wrong-text': '#8F0D19',
+        'light-primary': '#3B3B98',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E1DFFF',
+        'light-on-primary-container': '#0A006B',
+        'light-surface': '#F7F7F5',
+        'light-surface-container-low': '#FCFCFA',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container': '#F1F1EF',
+        'light-on-surface': '#1A1C1B',
+        'light-on-surface-variant': '#5D5F5D',
+        'light-outline': '#767776',
+        'light-outline-variant': '#E2E3E1',
+        'dark-primary': '#C1C1FF',
+        'dark-on-primary': '#232180',
+        'dark-primary-container': '#3A3A97',
+        'dark-on-primary-container': '#E1DFFF',
+        'dark-surface': '#1A1C1B',
+        'dark-surface-container-low': '#222423',
+        'dark-surface-container-lowest': '#131514',
+        'dark-surface-container': '#2F3130',
+        'dark-on-surface': '#E2E3E1',
+        'dark-on-surface-variant': '#ABABAA',
+        'dark-outline': '#90918F',
+        'dark-outline-variant': '#454746',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'student': ['"Nunito"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'student-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'student-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Nunito:ital,wght@0,500;0,600;1,500&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    input[type="range"].protege-slider {
+      accent-color: #3B3B98;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Session Bar -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-sm">
+      <div class="max-w-[1440px] mx-auto flex items-center justify-between gap-gutter-md">
+
+        <!-- Left: Brand + Student & Persona Chip -->
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <div class="flex items-center gap-gutter-sm pr-gutter-md border-r border-light-outline-variant shrink-0">
+            <span class="w-7 h-7 rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center font-headline text-label-lg" data-design-text-token="label-lg">P</span>
+            <span class="font-headline text-headline-md text-light-on-surface shrink-0" data-design-text-token="headline-md">Protégé</span>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCawcxUKpvnzIHIhuNhgghHNiW_FMvZaK5gjdY8I_ut7HV7aapKGbjPoh2iH6bkBqca3-26CHLWlnECYfq_yqxPqhs-5OFKtuukwO51Sm51ahMfMsrVoLml9tRea4aTU6OhSAT-VL9f21cOd_d6a45Woaxd3V2qHpPpOqKIsbMcvMH3gaTQq2PbM_pWgo9NO4pL06yu6YdVgk3cweWZvv-fZQTm9nZIC1st7gN1gtlBo3nhrA" alt="Sam, 12" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant shrink-0">
+            <div class="flex items-center gap-gutter-sm shrink-0">
+              <span class="font-headline text-headline-sm text-light-on-surface shrink-0" data-design-text-token="headline-sm">Sam, 12</span>
+              <!-- COMPONENT: chip-with-icon -->
+              <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md shrink-0 transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">school</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Curious · mixes ideas</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center: Syllabus Ring, Brain Health Bar, XP Counter -->
+        <div class="flex items-center gap-gutter-lg shrink-0">
+          <!-- Circular Progress Ring -->
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <svg class="w-9 h-9 -rotate-90 shrink-0" viewBox="0 0 36 36" aria-hidden="true">
+              <circle cx="18" cy="18" r="15" fill="none" stroke="#E2E3E1" stroke-width="3.5"></circle>
+              <circle cx="18" cy="18" r="15" fill="none" stroke="#3B3B98" stroke-width="3.5" stroke-dasharray="94.25" stroke-dashoffset="54.66" stroke-linecap="round"></circle>
+            </svg>
+            <div class="flex flex-col shrink-0">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Syllabus uncovered</span>
+              <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md" id="syllabus-pct">42%</span>
+            </div>
+          </div>
+
+          <!-- Horizontal Brain Health Bar -->
+          <div class="flex flex-col gap-gutter-xs w-32 shrink-0">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Brain health</span>
+              <span class="font-mono text-mono-sm text-understood-text tabular-nums" data-design-text-token="mono-sm" id="brain-health-pct">84%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden border border-light-outline-variant">
+              <div id="brain-health-bar" class="h-full rounded-full bg-understood transition-colors duration-state-change" style="width: 84%;"></div>
+            </div>
+          </div>
+
+          <!-- XP Counter -->
+          <div class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant shrink-0">
+            <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">bolt</span>
+            <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md" id="xp-counter">145 XP</span>
+          </div>
+        </div>
+
+        <!-- Right: Compact Time Control -->
+        <div class="flex items-center gap-gutter-sm pl-gutter-md border-l border-light-outline-variant shrink-0">
+          <label class="flex items-center gap-gutter-sm shrink-0">
+            <span class="font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md" id="time-scale-label">1 min = 1 day</span>
+            <input id="time-scale-slider" type="range" min="1" max="5" value="1" aria-label="Time compression rate" class="protege-slider w-16 h-1.5 rounded-full bg-light-surface-container cursor-pointer">
+          </label>
+          <!-- COMPONENT: chip-action -->
+          <button id="skip-days-btn" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md shrink-0 transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[15px] text-light-on-surface-variant" aria-hidden="true">fast_forward</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Skip 3 days</span>
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- Main Two-Pane Workspace (40% Chat / 60% Web of Ideas) -->
+    <main class="flex-1 max-w-[1440px] w-full mx-auto px-gutter-lg py-gutter-md grid grid-cols-12 gap-gutter-lg items-stretch">
+
+      <!-- Left Pane (~40% -> 5 of 12 cols): Teaching Chat -->
+      <section aria-label="Teaching conversation" class="col-span-5 flex flex-col bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+        <div class="px-gutter-md py-gutter-sm border-b border-light-outline-variant flex items-center justify-between bg-light-surface-container-low">
+          <span class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Rehearsal chat</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm" id="turn-counter">Turn 5 · Brain biology</span>
+        </div>
+
+        <!-- Chat Thread -->
+        <div id="chat-thread" class="flex-1 p-gutter-md flex flex-col gap-gutter-md overflow-y-auto">
+
+          <!-- Teacher Message 1 (Right-aligned plain card) -->
+          <div class="flex flex-col items-end gap-gutter-xs">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-gutter-md py-gutter-sm max-w-[85%]">
+              <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">
+                Today we&#39;re covering how neurons pass messages. A neuron has branches called dendrites that listen for incoming signals, and one long axon that sends the signal onward.
+              </p>
+            </article>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">You · Turn 1</span>
+          </div>
+
+          <!-- Student Reply 1 (Left-aligned Nunito bubble) -->
+          <div class="flex items-start gap-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCawcxUKpvnzIHIhuNhgghHNiW_FMvZaK5gjdY8I_ut7HV7aapKGbjPoh2iH6bkBqca3-26CHLWlnECYfq_yqxPqhs-5OFKtuukwO51Sm51ahMfMsrVoLml9tRea4aTU6OhSAT-VL9f21cOd_d6a45Woaxd3V2qHpPpOqKIsbMcvMH3gaTQq2PbM_pWgo9NO4pL06yu6YdVgk3cweWZvv-fZQTm9nZIC1st7gN1gtlBo3nhrA" alt="Sam, 12" class="w-8 h-8 rounded-full object-cover border border-light-outline-variant shrink-0 mt-gutter-xs">
+            <div class="flex flex-col items-start gap-gutter-xs max-w-[85%]">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Sam, 12</span>
+              <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md px-gutter-md py-gutter-sm flex flex-col gap-gutter-xs">
+                <p class="font-student text-student-md text-light-on-surface italic text-pretty" data-design-text-token="student-md">
+                  &#34;So… dendrites are like ears catching messages, and the axon is a megaphone?&#34;
+                </p>
+                <p class="font-student text-student-md text-light-on-surface text-pretty" data-design-text-token="student-md">
+                  Does each neuron only have one dendrite, or lots of them?
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Teacher Message 2 -->
+          <div class="flex flex-col items-end gap-gutter-xs">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-gutter-md py-gutter-sm max-w-[85%]">
+              <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">
+                Good catch — lots of dendrites! And the axon is wrapped in a fatty myelin sheath so the electrical pulse travels fast. When it reaches the end, there&#39;s a tiny gap called a synapse where neurotransmitters cross over.
+              </p>
+            </article>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">You · Turn 4</span>
+          </div>
+
+          <!-- Student Reply 2 (Demonstrating teach-back in italics + 1 question) -->
+          <div class="flex items-start gap-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCawcxUKpvnzIHIhuNhgghHNiW_FMvZaK5gjdY8I_ut7HV7aapKGbjPoh2iH6bkBqca3-26CHLWlnECYfq_yqxPqhs-5OFKtuukwO51Sm51ahMfMsrVoLml9tRea4aTU6OhSAT-VL9f21cOd_d6a45Woaxd3V2qHpPpOqKIsbMcvMH3gaTQq2PbM_pWgo9NO4pL06yu6YdVgk3cweWZvv-fZQTm9nZIC1st7gN1gtlBo3nhrA" alt="Sam, 12" class="w-8 h-8 rounded-full object-cover border border-light-outline-variant shrink-0 mt-gutter-xs">
+            <div class="flex flex-col items-start gap-gutter-xs max-w-[85%]">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Sam, 12</span>
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-unknown-tint text-unknown-text font-label text-label-sm" data-design-text-token="label-sm">1 new word</span>
+              </div>
+              <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md px-gutter-md py-gutter-sm flex flex-col gap-gutter-xs">
+                <p class="font-student text-student-md text-light-on-surface italic text-pretty" data-design-text-token="student-md">
+                  &#34;So… it&#39;s like a spark jumping between two wires?&#34;
+                </p>
+                <p class="font-student text-student-md text-light-on-surface text-pretty" data-design-text-token="student-md">
+                  Also, what actually is a <span class="px-1.5 py-0.5 rounded bg-unknown-tint text-unknown-text font-semibold">neurotransmitter</span> — is it electricity too?
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Composer -->
+        <form id="chat-form" class="p-gutter-md border-t border-light-outline-variant bg-light-surface-container-low flex items-center gap-gutter-sm">
+          <!-- COMPONENT: input-field-text -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex-1">
+            <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Reply to Sam</span>
+            <input id="chat-input" type="text" placeholder="Clarify the synapse or define neurotransmitter..." class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-outline focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg shrink-0 transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Send</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- Right Pane (~60% -> 7 of 12 cols): Web of Ideas Node Graph -->
+      <section aria-label="Web of ideas" class="col-span-7 relative bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col min-h-[640px]">
+
+        <!-- Graph Header -->
+        <div class="px-gutter-md py-gutter-sm border-b border-light-outline-variant flex items-center justify-between bg-light-surface-container-low">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Web of ideas</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">12 concepts · live mental model</span>
+          </div>
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Center graph" class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">center_focus_strong</span>
+          </button>
+        </div>
+
+        <!-- Graph Canvas -->
+        <div class="relative flex-1 bg-light-surface-container-lowest p-gutter-lg overflow-hidden">
+
+          <!-- SVG Edges Layer -->
+          <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <!-- Solid links Sam has formed -->
+            <line x1="250" y1="150" x2="140" y2="250" stroke="#2E9E6B" stroke-width="2"></line>
+            <line x1="250" y1="150" x2="365" y2="235" stroke="#2E9E6B" stroke-width="2"></line>
+            <line x1="365" y1="235" x2="255" y2="345" stroke="#2E9E6B" stroke-width="1.75" stroke-opacity="0.45"></line>
+            <line x1="365" y1="235" x2="500" y2="170" stroke="#E0A030" stroke-width="2"></line>
+            <line x1="500" y1="170" x2="625" y2="275" stroke="#7A5AF8" stroke-width="2"></line>
+            <line x1="140" y1="250" x2="430" y2="375" stroke="#E0A030" stroke-width="1.75"></line>
+
+            <!-- Faint thin lines for untaught prerequisites -->
+            <line x1="430" y1="375" x2="220" y2="480" stroke="#E2E3E1" stroke-width="1.25" stroke-dasharray="4 4"></line>
+            <line x1="430" y1="375" x2="440" y2="505" stroke="#E2E3E1" stroke-width="1.25" stroke-dasharray="4 4"></line>
+            <line x1="625" y1="275" x2="645" y2="415" stroke="#E2E3E1" stroke-width="1.25" stroke-dasharray="4 4"></line>
+            <line x1="500" y1="170" x2="640" y2="115" stroke="#E2E3E1" stroke-width="1.25" stroke-dasharray="4 4"></line>
+            <line x1="250" y1="150" x2="120" y2="105" stroke="#E2E3E1" stroke-width="1.25" stroke-dasharray="4 4"></line>
+          </svg>
+
+          <!-- 12 Concept Nodes -->
+          <!-- 4 Green (Understood) -->
+          <div class="absolute" style="left: 25%; top: 20%;">
+            <div class="px-gutter-md py-gutter-sm rounded-md bg-understood-tint border-2 border-understood text-understood-text font-label text-label-lg" data-design-text-token="label-lg">
+              Neuron
+            </div>
+          </div>
+
+          <div class="absolute" style="left: 10%; top: 38%;">
+            <!-- Floating +25 Bug caught badge -->
+            <div class="absolute -top-6 left-1/2 -translate-x-1/2 px-gutter-sm py-0.5 rounded-full bg-light-surface-container-lowest border border-understood text-understood-text font-mono text-mono-sm shadow-sm whitespace-nowrap" data-design-text-token="mono-sm">
+              +25 Bug caught
+            </div>
+            <div class="px-gutter-md py-gutter-sm rounded-md bg-understood-tint border-2 border-understood text-understood-text font-label text-label-lg" data-design-text-token="label-lg">
+              Dendrite
+            </div>
+          </div>
+
+          <div class="absolute" style="left: 41%; top: 35%;">
+            <div class="px-gutter-md py-gutter-sm rounded-md bg-understood-tint border-2 border-understood text-understood-text font-label text-label-lg" data-design-text-token="label-lg">
+              Axon
+            </div>
+          </div>
+
+          <!-- Fading understood node (forgetting state: softer fill & border while preserving accessible text contrast) -->
+          <div class="absolute" style="left: 24%; top: 54%;" title="Fading from memory">
+            <div class="px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low border-2 border-understood/40 text-light-on-surface-variant font-label text-label-lg flex items-center gap-gutter-xs" data-design-text-token="label-lg">
+              <span class="w-2 h-2 rounded-full bg-understood/45 shrink-0"></span>
+              <span>Myelin sheath</span>
+            </div>
+          </div>
+
+          <!-- 2 Amber (Partial / Vague) -->
+          <div class="absolute" style="left: 56%; top: 23%;">
+            <div class="px-gutter-md py-gutter-sm rounded-md bg-partial-tint border-2 border-partial text-partial-text font-label text-label-lg" data-design-text-token="label-lg">
+              Synapse
+            </div>
+            <div id="misconception-synapse" class="hidden mt-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest border border-partial text-partial-text font-body text-body-sm shadow-sm max-w-[190px]" data-design-text-token="body-sm">
+              Thinks an electrical spark jumps the gap.
+            </div>
+          </div>
+
+          <div class="absolute" style="left: 46%; top: 58%;">
+            <div class="px-gutter-md py-gutter-sm rounded-md bg-partial-tint border-2 border-partial text-partial-text font-label text-label-lg" data-design-text-token="label-lg">
+              Action potential
+            </div>
+            <div id="misconception-ap" class="hidden mt-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest border border-partial text-partial-text font-body text-body-sm shadow-sm max-w-[190px]" data-design-text-token="body-sm">
+              Unsure what starts the pulse.
+            </div>
+          </div>
+
+          <!-- 1 Purple (Unknown jargon) -->
+          <div class="absolute" style="left: 70%; top: 41%;">
+            <div class="px-gutter-md py-gutter-sm rounded-md bg-unknown-tint border-2 border-unknown text-unknown-text font-label text-label-lg" data-design-text-token="label-lg">
+              Neurotransmitter
+            </div>
+          </div>
+
+          <!-- 5 Grey Dashed "Fog" (Not taught yet) -->
+          <div class="absolute" style="left: 72%; top: 64%;">
+            <div class="px-gutter-md py-gutter-sm rounded-md bg-fog-tint border border-dashed border-fog text-light-on-surface-variant font-label text-label-md" data-design-text-token="label-md">
+              Receptor
+            </div>
+          </div>
+
+          <div class="absolute" style="left: 20%; top: 75%;">
+            <div class="px-gutter-md py-gutter-sm rounded-md bg-fog-tint border border-dashed border-fog text-light-on-surface-variant font-label text-label-md" data-design-text-token="label-md">
+              Sodium ion
+            </div>
+          </div>
+
+          <div class="absolute" style="left: 48%; top: 79%;">
+            <div class="px-gutter-md py-gutter-sm rounded-md bg-fog-tint border border-dashed border-fog text-light-on-surface-variant font-label text-label-md" data-design-text-token="label-md">
+              Threshold
+            </div>
+          </div>
+
+          <div class="absolute" style="left: 73%; top: 14%;">
+            <div class="px-gutter-md py-gutter-sm rounded-md bg-fog-tint border border-dashed border-fog text-light-on-surface-variant font-label text-label-md" data-design-text-token="label-md">
+              Refractory period
+            </div>
+          </div>
+
+          <div class="absolute" style="left: 8%; top: 13%;">
+            <div class="px-gutter-md py-gutter-sm rounded-md bg-fog-tint border border-dashed border-fog text-light-on-surface-variant font-label text-label-md" data-design-text-token="label-md">
+              Glial cell
+            </div>
+          </div>
+
+          <!-- Bottom-right Overlay: Toggle + Legend -->
+          <div class="absolute bottom-gutter-md right-gutter-md flex flex-col items-end gap-gutter-sm">
+            <!-- Floating Toggle Card -->
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-gutter-md py-gutter-sm shadow-sm">
+              <!-- COMPONENT: toggle-label -->
+              <label data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="inline-flex items-center gap-gutter-sm cursor-pointer">
+                <button id="reveal-toggle" type="button" role="switch" aria-checked="false" class="relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border border-light-outline-variant bg-light-surface-container transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                  <span id="reveal-thumb" class="pointer-events-none inline-block h-4 w-4 translate-x-0.5 translate-y-0.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant transition-transform duration-state-change ease-state-change"></span>
+                </button>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Reveal hidden misconceptions</span>
+              </label>
+            </div>
+
+            <!-- Floating Legend Card -->
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-gutter-md py-gutter-sm shadow-sm flex items-center gap-gutter-md">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-2.5 h-2.5 rounded-full bg-understood"></span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Understood</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-2.5 h-2.5 rounded-full bg-partial"></span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Partial</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-2.5 h-2.5 rounded-full bg-unknown"></span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Unknown word</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-2.5 h-2.5 rounded-full border border-dashed border-fog bg-fog-tint"></span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Fog</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Action Bar -->
+    <footer class="sticky bottom-0 z-20 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-lg py-gutter-sm">
+      <div class="max-w-[1440px] mx-auto flex items-center justify-between gap-gutter-md">
+        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+          Brain biology · 12 concepts · Exam uses only what Sam believes
+        </span>
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">End session</span>
+          </button>
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:opacity-80">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Take the exam</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const revealToggle = document.getElementById('reveal-toggle');
+      const revealThumb = document.getElementById('reveal-thumb');
+      const misconceptionSynapse = document.getElementById('misconception-synapse');
+      const misconceptionAp = document.getElementById('misconception-ap');
+
+      if (revealToggle && revealThumb) {
+        revealToggle.addEventListener('click', function () {
+          const isChecked = revealToggle.getAttribute('aria-checked') === 'true';
+          const next = !isChecked;
+          revealToggle.setAttribute('aria-checked', String(next));
+          if (next) {
+            revealToggle.classList.add('bg-light-primary', 'border-light-primary');
+            revealToggle.classList.remove('bg-light-surface-container');
+            revealThumb.classList.add('translate-x-4');
+            revealThumb.classList.remove('translate-x-0.5');
+            misconceptionSynapse.classList.remove('hidden');
+            misconceptionAp.classList.remove('hidden');
+          } else {
+            revealToggle.classList.remove('bg-light-primary', 'border-light-primary');
+            revealToggle.classList.add('bg-light-surface-container');
+            revealThumb.classList.remove('translate-x-4');
+            revealThumb.classList.add('translate-x-0.5');
+            misconceptionSynapse.classList.add('hidden');
+            misconceptionAp.classList.add('hidden');
+          }
+        });
+      }
+
+      const slider = document.getElementById('time-scale-slider');
+      const scaleLabel = document.getElementById('time-scale-label');
+      if (slider && scaleLabel) {
+        slider.addEventListener('input', function () {
+          const val = slider.value;
+          scaleLabel.textContent = '1 min = ' + val + (val === '1' ? ' day' : ' days');
+        });
+      }
+
+      const skipBtn = document.getElementById('skip-days-btn');
+      const brainPct = document.getElementById('brain-health-pct');
+      const brainBar = document.getElementById('brain-health-bar');
+      let health = 84;
+      if (skipBtn && brainPct && brainBar) {
+        skipBtn.addEventListener('click', function () {
+          health = Math.max(42, health - 14);
+          brainPct.textContent = health + '%';
+          brainBar.style.width = health + '%';
+        });
+      }
+
+      const chatForm = document.getElementById('chat-form');
+      const chatInput = document.getElementById('chat-input');
+      const chatThread = document.getElementById('chat-thread');
+      if (chatForm && chatInput && chatThread) {
+        chatForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const text = chatInput.value.trim();
+          if (!text) return;
+          const wrapper = document.createElement('div');
+          wrapper.className = 'flex flex-col items-end gap-gutter-xs';
+          wrapper.innerHTML =
+            '<article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-gutter-md py-gutter-sm max-w-[85%]"><p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md"></p></article><span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">You · Just now</span>';
+          wrapper.querySelector('p').textContent = text;
+          chatThread.appendChild(wrapper);
+          chatInput.value = '';
+          chatThread.scrollTop = chatThread.scrollHeight;
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
