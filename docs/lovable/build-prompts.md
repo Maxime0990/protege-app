@@ -127,25 +127,62 @@ Checks (C):
 
 ## Step 2: the real teaching room
 
+*Updated 2026-11-28 for builds that already have change 0001 and the Stitch export
+`design/code.html`. Short version to send: "Read docs/lovable/build-prompts.md and do Step 2
+exactly as written. Don't start Step 3."*
+
 ```text
-Turn the Teaching room into the two-pane layout from the project knowledge (and the Stitch
-export in design/ if present): chat on the left, a force-directed "web of ideas" on the
-right (suggestion: react-force-graph-2d). Every syllabus concept is a node; untaught ones
-are fog (grey dashed outline). Colour comes from displayQuality, opacity from strength;
-faint edges for prereqs, solid edges for the student's own links. After `assess` returns,
-update the touched nodes immediately, before the student reply streams. Add the "Reveal
-hidden misconceptions" toggle, a legend, the "syllabus uncovered" ring, the brain health bar
-and XP in the header. When an assessor result includes `corrects`, flip the node with a
-short animation and show "+25 Bug caught". Add Setup's persona cards for Pip (6) and Sam
-(12) and the memory-mode control.
+Build Step 2, the real Teaching room, on top of what exists now. Don't change the server
+functions, the AI prompts, the database or the Setup screen (it already has the topic cards
+and the paste link).
+
+Design source: design/code.html is the source of truth for the look and layout of this
+screen: its colour tokens, fonts (Inter for UI, Nunito for the student's messages), spacing,
+radius, the two-pane layout and the header. Its sample content is NOT real: replace "Sam,
+12", the placeholder text and the example nodes with the real student (Jo for library
+topics) and the real syllabus. UI labels map to stored quality like this: "Understood" =
+accurate, "Partial" = partial or vague, "Unknown word" = unknown-word, grey dashed = fog
+(not taught yet). Red is only for wrong exam answers, never on this screen.
+
+1. Layout: chat on the left ("Rehearsal chat"), "Web of ideas" on the right, header with
+   student name and persona chip, the "Syllabus uncovered" ring, the "Brain health" bar and
+   XP; footer buttons "End session" and "Take the exam" wired to what already exists. Hide
+   "Skip 3 days" for now: it arrives with the forgetting add-on (step 5a).
+2. Web of ideas: a force-directed graph (suggestion: react-force-graph-2d). Every syllabus
+   concept is a node. Colour from displayQuality, opacity from strength. Untaught = fog.
+   Prior (GCSE) concepts start lit in their belief colour with a small "GCSE" badge. Faint
+   lines for syllabus prereqs, solid lines for links the student made (a wrong link is
+   drawn dashed grey, and only when the reveal toggle is on).
+3. Immediate feedback: as soon as `assess` returns, update the touched nodes with a short
+   pulse, BEFORE the student reply starts streaming.
+4. Bug caught: when the assess result includes `corrects`, flip that node from its hidden
+   misconception to Understood with a short animation and a floating "+25 Bug caught".
+5. Reveal toggle and legend: "Reveal hidden misconceptions" shows uncaught misconceptions
+   (including prior ones) with a distinct outline; the legend matches the export.
+6. Inspect a belief: clicking a node opens a small panel with the concept label, the
+   student's belief in its own words (studentText), its displayed quality, "GCSE" if prior,
+   and "Learned in turn N" linking to that chat turn. Hidden misconceptions stay hidden
+   unless the reveal toggle is on. Never show keyFacts here.
+7. Header numbers: "Syllabus uncovered" = taught non-prior concepts / all non-prior
+   concepts; "Brain health" = average strength of all beliefs; XP from the student record.
+8. Chat: student messages in Nunito with the teach-back line in italics; every turn has a
+   stable anchor (its turn id) so other screens can scroll to it.
+
+When done, list the files you changed and confirm you didn't touch server functions,
+prompts or the database.
 ```
 
 Checks (C):
-- [ ] The nodes change colour before the student reply starts.
-- [ ] "Neurons pass signals across the gap" produces a misconception that displays green, and the reveal toggle shows it.
-- [ ] A real correction flips it, with the animation and "+25 Bug caught". "No, that's wrong" alone does not flip it.
-- [ ] Pip turns undefined jargon into a purple node and asks about it.
+- [ ] The screen matches `design/code.html` (layout, colours, fonts) but shows the real student and syllabus, not the sample text.
+- [ ] The nodes change colour, with a pulse, **before** the student reply starts.
+- [ ] Jo's GCSE nodes are lit with a "GCSE" badge, and "electricity in a wire" displays as Understood until revealed.
+- [ ] Teaching "the impulse passes across the synapse" vaguely produces a hidden misconception, and the reveal toggle shows it.
+- [ ] A real correction flips it with the animation and "+25 Bug caught". "No, that's wrong" alone does not.
+- [ ] Clicking a node shows Jo's belief in her words and a working "Learned in turn N" link, and no keyFacts.
+- [ ] "Syllabus uncovered" starts at 0% and rises only for A-level concepts.
+- [ ] No "Skip 3 days" button yet, and no red anywhere on this screen.
 - [ ] A refresh keeps the beliefs and the chat.
+- [ ] Paste flow: Pip turns undefined jargon into a purple node and asks about it.
 
 ## Step 3: full exam screen
 

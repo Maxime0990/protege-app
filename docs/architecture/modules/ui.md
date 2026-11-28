@@ -32,6 +32,8 @@ UI state only. Persistent data goes through `store`.
 3. A correction shows a short flip animation and "+25 Bug caught".
 4. There's no navigation or buttons for features that don't exist yet.
 5. The chat keeps turn ids as anchors so trace-back can scroll to them.
+6. **Inspect a belief:** clicking a node shows the concept label, the student's `studentText`, its display quality, a "GCSE" tag if it's prior, and a "Learned in turn N" link. Hidden misconceptions stay hidden unless the reveal toggle is on. KeyFacts are never shown here.
+7. **Design source:** `design/code.html` (Teaching room) sets the tokens and layout. Its sample content isn't real. UI label "Understood" = stored `accurate`, and "Partial" covers `partial` and `vague`.
 
 ## Depends on
 

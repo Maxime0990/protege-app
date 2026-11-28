@@ -81,7 +81,7 @@ The exam is never cut; it is the pitch.
 | Web of ideas | The on-screen graph of syllabus concepts and beliefs | UI only: `IdeaWeb` |
 | Fog | A syllabus concept the student hasn't heard of yet, drawn as a grey outline | `displayQuality = 'fog'` |
 | Quality | Stored label of a belief: accurate, partial, vague, misconception, unknown-word | `quality` |
-| Display quality | What the web shows. An uncaught misconception *displays* as accurate | `displayQuality()` |
+| Display quality | What the web shows. An uncaught misconception *displays* as accurate. UI labels: "Understood" = accurate, "Partial" = partial or vague, "Unknown word" = unknown-word | `displayQuality()` |
 | Misconception / Bug | A stored wrong belief. "Bug caught" is the UI word for correcting one | `quality = 'misconception'`, `misconceptionCaught` |
 | Teach-back | The first line of every student reply, restating what it understood | — |
 | Strength | Memory strength 0–1, computed on read and never stored | `strength()` |
