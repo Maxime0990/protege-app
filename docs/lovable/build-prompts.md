@@ -248,48 +248,172 @@ Checks (C):
 
 ## Step 4: coach report
 
+*Updated 2026-11-28 for builds that already have change 0001 and steps 2–3. Short version to
+send: "Read docs/lovable/build-prompts.md and do Step 4 exactly as written. Don't start Step 5."*
+
 ```text
-Add the `coach` server function using Prompt 4 and the Coach report screen: a summary strip
-(vague turns, jargon words, missed misconceptions), three lists whose items link to their
-turn, and up to 3 tips. Trigger it from "End session" and from the exam screen.
+Build Step 4, the coach report, on top of what exists now. Don't change the other AI
+prompts, the exam gating or the existing screens except where this step says so.
+
+1. Server function `coach` {sessionId}: use Prompt 4 from docs/lovable/llm-prompts.md
+   verbatim (the version with SYLLABUS and the source column). The coach may see keyFacts
+   (rule 1 allows it); it runs server-side through the llm module like every other call.
+2. Validate the coach output against its schema, then check every turnId and conceptId
+   against the database: drop any item whose ids don't exist (never show a made-up turn).
+   A missed misconception from prior knowledge has turnId null and source "prior".
+3. Save the result on teaching_sessions.coach_report with the number of turns it covered.
+   When the screen opens: if there's no report, or there are new turns since it was made,
+   generate it again; otherwise show the saved one (no extra AI call).
+4. Triggers: "End session" in the Teaching room sets ended_at and opens the report; enable
+   the "See coach report" button on the Exam results screen (it was disabled in step 3).
+5. Coach report screen. No Stitch export: reuse the tokens, fonts and card style from
+   design/code.html. No red on this screen (red is only for wrong exam answers).
+   - Header: "Your coach report – {topic} with {student name}".
+   - Summary strip with three numbers: vague moments, unexplained jargon, missed
+     misconceptions; plus the coach's 2-sentence summary.
+   - Card "Vague moments": the teacher's quote and what the student took away, each with
+     "Turn N →".
+   - Card "Unexplained jargon": purple word chips, each with "Turn N →".
+   - Card "Misconceptions you missed": what the student believed, the truth, the exam
+     question it cost (if any), and "Turn N →" or, for prior knowledge, a GCSE tag with
+     "From prior knowledge, never corrected".
+   - Up to 3 tips.
+   - Buttons: "Teach again" (back to the same student) and, if no exam yet, "Take the exam".
+6. "Turn N →" opens the Teaching room scrolled to that turn with a brief highlight, and opens
+   the concept's belief panel when the item has a conceptId.
+7. Empty states: if the session has fewer than 2 teacher turns, show "Teach a bit more to
+   get a report" instead of calling the AI.
+
+When done, list the files you changed and confirm the other AI prompts and the exam gating
+are unchanged.
 ```
 
 Checks (C):
-- [ ] It lists the vague demo line, any jargon and the missed misconceptions, and each links to its turn.
+- [ ] After the demo's vague synapse line and no correction, the report lists it under vague moments and missed misconceptions, each with a working "Turn N →".
+- [ ] A Jo who never had "electricity in a wire" corrected shows it as a missed misconception with a GCSE tag and no turn link.
+- [ ] Undefined A-level words appear as purple chips with their first turn.
+- [ ] Reopening the report with no new turns makes no AI call. After one more turn it regenerates.
+- [ ] No item points at a turn that doesn't exist. Check two links by hand.
+- [ ] Fewer than 2 teacher turns shows the empty state and makes no AI call.
+- [ ] "See coach report" now works from the exam screen, and "End session" opens the report.
+- [ ] The student-reply payload still has no keyFacts (re-check `/lab` or the server log).
 
 ## Step 5: add-ons (in order; stop wherever time runs out)
 
-5a. **Forgetting:**
+*Updated 2026-11-28. Send each one separately: "Read docs/lovable/build-prompts.md and do
+Step 5a exactly as written." (then 5b, and so on). Tick its checks before the next.*
+
+### 5a. Forgetting (recommended: it's demo step 4)
+
 ```text
-Make memory modes real: Goldfish and Normal decay using the strength rules; nodes fade
-by opacity; the student reply prompt receives fuzzy and forgotten beliefs from studentContext so the
-student hedges and re-asks. Add the time slider ("1 real minute = 1 sim-day") and a
-"Skip 3 days" button that adds 3 to offset_days.
-```
-Checks: with Goldfish memory, a skip fades nodes, the student re-asks, and the exam says "I forget". Elephant never fades.
+Build Step 5a, forgetting, on top of what exists now. Use the strength, simNow, bucket and
+reinforce rules already in the student-mind rules file; add unit tests for anything new.
 
-5b. **Mischief:**
+1. Setup: add a memory-mode control (Goldfish / Normal / Elephant) with one-line
+   descriptions, default Normal. It sets the student's stability S0 for new taught beliefs
+   (0.5 / 2 / Infinity sim-days). Prior (GCSE) beliefs always stay at stability Infinity:
+   they never fade in this version.
+2. Time: by default 1 sim-day = 1 real day (real_ms_per_sim_day = 86,400,000). In the
+   Teaching room header, add a compact slider "Demo speed" with Off (real time) and
+   "1 real minute = 1 sim-day", saved on the student. Show the student's current sim-day.
+3. Un-hide "Skip 3 days" (hidden in step 2): it adds 3 to the student's offset_days.
+   Right after a skip, run one student reply with no teacher message, so the student
+   immediately re-asks about a forgotten or fuzzy concept (the existing priority: unknown
+   word > forgotten > frontier). Save it as a normal student turn.
+4. Web of ideas: recompute strength every few seconds and after a skip; node opacity
+   follows strength and fades smoothly. The belief panel shows "Fuzzy" or "Forgotten" when
+   that's the bucket. The "Brain health" bar drains accordingly.
+5. Re-teaching: when the assessor reinforces a concept that was fuzzy or forgotten, apply
+   reinforce (stability x 2, last_reinforced_sim = now) and add +5 XP.
+6. Student reply and exam already use the buckets: make sure fuzzy beliefs are hedged and
+   forgotten ones give "I learned that, but I forget." in the exam, with no AI call.
+
+Don't change the AI prompt texts. When done, list the files you changed.
+```
+
+Checks (C):
+- [ ] A Goldfish Jo, after *Skip 3 days*, shows faded A-level nodes, while the GCSE nodes stay solid.
+- [ ] Right after the skip, Jo re-asks, for example "Wait, what was depolarisation again?", without you typing anything.
+- [ ] Re-teaching a faded concept restores its opacity and gives +5 XP.
+- [ ] The exam answers forgotten concepts with "I learned that, but I forget." and makes no AI call for them.
+- [ ] Elephant never fades. With Demo speed off, nothing visibly fades during a session.
+- [ ] The unit tests pass, including "prior beliefs never decay".
+
+### 5b. Mischief (optional)
+
 ```text
-Add the Mischief toggle on Setup. Roll in code per assess call; pass "apply" to the assessor
-when on and roll < 0.25.
+Build Step 5b, Mischief. Add a "Mischief" toggle on Setup ("the student sometimes
+misunderstands on purpose"), saved on the student. On each assess call, roll a random number
+in code (never ask the AI); when Mischief is on and the roll is below 0.25, pass "apply" to
+the assessor (rule 8 of Prompt 1 already handles it). In the belief panel and with the reveal
+toggle on, show a small "mischief" tag on misconceptions whose note starts with "mischief:".
+Catching one gives the usual +25. Add a unit test for the roll with an injected random
+function. Don't change the prompt texts.
 ```
-Check: over about 8 accurate turns, about 2 misconceptions marked "mischief:" appear.
 
-5c. **XP polish:** XP events and counters as in the rules.
+Checks (C):
+- [ ] With Mischief on, over about 8 accurate explanations roughly 2 hidden misconceptions tagged "mischief" appear, and catching one gives +25.
+- [ ] With Mischief off, none appear.
 
-5d. **PDF upload:** extract the text in the browser and feed it to `ingest`.
+### 5c. XP check (quick)
 
-5e. **More personas:** Alex (16) and Dr Sceptic, using the voices in `llm-prompts.md`.
+```text
+Do Step 5c: check that every XP rule in the project knowledge is implemented exactly once
+and fix only discrepancies: +10 new accurate concept, +25 misconception caught while
+teaching (prior ones too), +5 re-teaching a fuzzy or forgotten concept, exam XP only on the
+first attempt or above the best previous score, nothing for errors exposed only by the exam.
+Show a small "+N" float in the header whenever XP changes. List what you changed.
+```
+
+Check: one scripted session (a new concept, a catch, a re-teach after a skip, an exam) adds up to the expected total.
+
+### 5d. PDF upload (optional)
+
+```text
+Do Step 5d: in "Use my own material", add "Upload a PDF". Extract the text in the browser
+(e.g. pdf.js), show it in the paste box so the teacher can trim it, then use the existing
+ingest flow. Limit to about 20 pages or 40,000 characters with a clear message beyond that,
+and say "This PDF has no selectable text" for scanned PDFs. Don't store the PDF file itself.
+```
+
+Check: a text PDF of the sample lesson notes gives the same concepts as pasting them.
+
+### 5e. More personas (optional)
+
+```text
+Do Step 5e: add the Alex (16) and Dr Sceptic personas, using the voice and jargon rules in
+docs/lovable/llm-prompts.md. Offer them in Setup for both flows: library topics still insert
+the topic's GCSE prior knowledge whatever the persona; pasted material still starts blank.
+Jo stays the default for library topics.
+```
+
+Check: Dr Sceptic pushes back and asks for a reason at least once in 3 turns, and still uses only its beliefs.
 
 ## Step 6: demo freeze (nothing new after this)
 
+*Updated 2026-11-28. Short version to send: "Read docs/lovable/build-prompts.md and do Step 6
+exactly as written."*
+
 ```text
-Add a way to seed two demo students under my account: one fresh Jo on the nerve-impulses
-library topic, and one Jo on the enzymes topic already taught 5 concepts, with one uncaught
-misconception and Goldfish memory.
-No other changes.
+Do Step 6, demo prep. No new features after this.
+
+1. On the hidden /lab page, add "Seed demo students" (only for the signed-in user, using the
+   normal inserts so row-level security applies):
+   - "Demo 1 – fresh": Jo on the nerve-impulses library topic, Goldfish memory, Demo speed
+     "1 real minute = 1 sim-day", no turns yet (GCSE prior beliefs only).
+   - "Demo 2 – mid-way": Jo on the enzymes library topic, Goldfish memory, taught with the
+     5 teacher messages in docs/lovable/demo-material.md ("Demo 2 seed script"), sent through
+     the normal assess and student-reply flow once. Then save a snapshot of that student's
+     beliefs, session and turns.
+2. Add "Reset demo students": deletes only those two seeded students (and their beliefs,
+   sessions, turns and exams) and recreates them. Demo 2 is restored from the saved snapshot,
+   so a reset makes no AI calls and every rehearsal starts the same.
+3. Name them clearly in the student list so they're easy to find during the demo.
+4. Change nothing else.
 ```
 
-The demo now uses the nerve-impulses library topic with Jo (see `demo-material.md`).
-
-Checks: run the 90-second script on the demo laptop, record the backup video, and confirm credits are left for at least 3 rehearsals.
+Then, without Lovable:
+- [ ] Rehearse the 90-second script in [demo-material.md](demo-material.md) on the demo laptop and the venue network, three times, resetting the demo students each time.
+- [ ] Record the backup video of a full run.
+- [ ] Check the credit balance: enough for at least 3 more rehearsals plus the live demo, and auto top-up on.
+- [ ] Final safety check: the student-reply payload has no keyFacts, and the two-account access check still passes.

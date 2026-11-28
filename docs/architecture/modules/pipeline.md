@@ -14,7 +14,7 @@ Owner: **Person C**
 | In | `POST assess` | `{ sessionId, message } → { turnId, updates[], corrects[], newLinks[], jargon[], xpDelta }` | Saves the teacher turn, the assessor output and the belief changes. The client redraws nodes from this response |
 | In | `POST student-reply` | `{ sessionId } → text stream` | Builds the prompt from `studentContext` only. Saves the student turn when the stream ends |
 | In | `POST exam` | `{ studentId } → { examId, score, answers[] }` | `answers[] = { qId, studentAnswer, correct, conceptIds, bucket, traceTurnId }` |
-| In | `POST coach` | `{ sessionId } → { vagueMoments[], jargon[], missedMisconceptions[] }` | Stored on the teaching session |
+| In | `POST coach` | `{ sessionId } → { vagueMoments[], jargon[], missedMisconceptions[], summary, tips[] }` | Sees syllabus keyFacts (allowed). Drops items whose turn or concept ids don't exist. Stored on the teaching session with the turn count it covered, and regenerated only when there are new turns. Under 2 teacher turns: no AI call |
 
 Creating a student and a teaching session is a plain insert from `ui` through `store`. No function is needed.
 

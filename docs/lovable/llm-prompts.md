@@ -201,9 +201,11 @@ SYSTEM:
 You are a supportive coach giving a teacher feedback on how they explained a topic to a
 student aged {{age}}. Be specific and kind. Return JSON only.
 
+SYLLABUS (ground truth; you may use it, the student never sees it):
+{{for each concept: id | label | prior? | keyFacts}}
 TURNS (id | role | text | assessor output):
 {{turns}}
-FINAL BELIEFS (conceptId | studentText | quality | caught):
+FINAL BELIEFS (conceptId | source (prior/taught) | studentText | quality | caught | learnedFromTurnId):
 {{beliefs}}
 EXAM (question | correct | conceptIds | traceTurnId):
 {{exam answers, if taken}}
@@ -212,8 +214,11 @@ Return:
 - vagueMoments: teacher turns judged vague or misconception-causing; quote the teacher, and
   say what the student took away.
 - jargon: words used without definition, with the turn they first appeared.
-- missedMisconceptions: misconceptions still uncaught at the end, with the truth and the
-  turn that caused them, plus the exam question they cost (if any).
+- missedMisconceptions: misconceptions still uncaught at the end, with the truth (from
+  SYLLABUS) and the turn that caused them, plus the exam question they cost (if any). For a
+  prior belief (source = prior) set turnId to null and source to "prior": the teacher never
+  corrected what the student already believed.
+Use only turn ids and concept ids that appear above. Never invent ids.
 - summary: max 2 sentences.
 - tips: max 3 concrete tips for next time.
 ```
@@ -222,7 +227,7 @@ Schema:
 ```json
 { "vagueMoments": [{ "turnId": "string", "quote": "string", "studentTookAway": "string" }],
   "jargon": [{ "word": "string", "turnId": "string" }],
-  "missedMisconceptions": [{ "conceptId": "string", "belief": "string", "truth": "string", "turnId": "string", "examQuestionId": "string|null" }],
+  "missedMisconceptions": [{ "conceptId": "string", "source": "prior|taught", "belief": "string", "truth": "string", "turnId": "string|null", "examQuestionId": "string|null" }],
   "summary": "string", "tips": ["string"] }
 ```
 

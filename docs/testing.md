@@ -62,17 +62,21 @@ the demo laptop. Run the relevant section after each build step. Commands get fi
 ## Coach report (step 4)
 
 - [ ] It lists the vague demo line, any unexplained jargon and the missed misconceptions, each linking to its turn.
+- [ ] An uncorrected GCSE misconception appears with a GCSE tag and no turn link.
+- [ ] Reopening with no new turns makes no AI call, and fewer than 2 teacher turns shows the empty state.
+- [ ] No item points at a turn or concept that doesn't exist.
 
 ## Forgetting add-on (step 5)
 
-- [ ] With Goldfish memory, *Skip 3 days* fades nodes, and the next student reply re-asks about a forgotten concept.
+- [ ] With Goldfish memory, *Skip 3 days* fades A-level nodes, the GCSE nodes stay solid, and the student re-asks straight away without a teacher message.
+- [ ] Re-teaching a faded concept restores it and gives +5 XP.
 - [ ] After a skip, the exam answers "I forget" for forgotten concepts.
 - [ ] Elephant never fades.
 
 ## Demo (step 6)
 
 - [ ] The 90-second script runs end to end on the demo laptop and projector, on the venue network.
-- [ ] The two seeded demo students load under account A.
+- [ ] The two seeded demo students load under account A, and "Reset demo students" restores them with no AI calls.
 - [ ] The backup video is recorded and playable offline.
 - [ ] Enough credits remain for at least 3 full rehearsals plus the live demo.
 

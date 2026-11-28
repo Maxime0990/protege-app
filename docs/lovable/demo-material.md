@@ -13,6 +13,18 @@ evals that use Sam.
 6. *(10 s)* "Or bring your own lesson": paste [sample-lesson-notes-nerve-impulses.md](sample-lesson-notes-nerve-impulses.md) into "Use my own material", and a new fogged web of about 10 concepts appears. Don't teach it live.
 7. Close: "Teachers rehearse the real syllabus on a student who brings real GCSE baggage, and the exam shows exactly what landed."
 
+**Demo 2 seed script (enzymes, for step 6):** send these 5 teacher messages, in order, to a
+fresh Goldfish Jo on the enzymes topic. Expected result:
+- one uncaught misconception (message 3, the "lock" reading)
+- the GCSE belief "enzymes get killed" left uncorrected
+- a few accurate or partial beliefs
+
+1. "Enzymes are biological catalysts: they speed up reactions by lowering the activation energy, and they aren't used up."
+2. "The active site's shape comes from the enzyme's tertiary structure, so each enzyme only fits its own substrate."
+3. "When the substrate goes in, it just locks into place and the reaction happens." *(vague: invites a rigid lock-and-key reading, not induced fit)*
+4. "If you add more substrate the reaction goes faster, until all the active sites are busy."
+5. "A competitive inhibitor has a similar shape to the substrate and sits in the active site."
+
 ---
 
 Pasted-material text (for Sam). Check the facts with someone who knows the biology before the demo.

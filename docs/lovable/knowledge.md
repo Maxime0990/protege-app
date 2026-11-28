@@ -116,7 +116,7 @@ Creating a student or a teaching session is a plain insert from the client.
 2. **Setup** (one page):
    - **pick a topic:** three cards for the AQA A-level Biology library topics (board and spec reference shown), plus a smaller "Use my own material" link to paste text
    - fogged graph preview, with prior (GCSE) nodes already lit
-   - student: Jo (17, Year 12) for library topics; Pip (6) or Sam (12) for pasted material
+   - student: Jo (17, Year 12) for library topics; Pip (6) or Sam (12) for pasted material (add-on 5e adds Alex and Dr Sceptic for both flows; prior knowledge belongs to the topic, not the persona)
    - memory mode
    - Mischief toggle
 3. **Teaching room:** chat on the left, the web of ideas on the right (a force-directed graph).
