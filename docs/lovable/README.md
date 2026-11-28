@@ -12,7 +12,8 @@ true ([ADR 0006](../architecture/adr/0006-lovable-decides-implementation.md)).
 | [demo-material.md](demo-material.md) | The demo script, plus a short brain-biology text for the paste path and the evals | B |
 | [syllabi/](syllabi/) | The three built-in AQA A-level Biology topics (change 0001) | B writes, a teacher checks |
 | [sample-lesson-notes-nerve-impulses.md](sample-lesson-notes-nerve-impulses.md) | Sample Year 12 lesson notes in a teacher's format, for the "use my own material" demo moment. Clearly labelled as sample | B |
-| [../../design/stitch-prompt.md](../../design/stitch-prompt.md) | Prompts to generate the UI in Google Stitch. Exports go in `design/` | A, before step 2 |
+| [change-0001-existing-build.md](change-0001-existing-build.md) | Messages to apply change 0001 to an app Lovable already built, when Lovable can't read this repo | A |
+| [../../design/code.html](../../design/code.html) | The Stitch UI export: look and layout are the source of truth, sample text is not | A, from step 2 |
 
 ## How to start
 
