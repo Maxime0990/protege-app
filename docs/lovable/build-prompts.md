@@ -1,0 +1,162 @@
+# Protégé: build prompts for Lovable, in order
+
+Person A sends these one at a time. **Don't send the next prompt until person C has ticked
+the checks** for the current step. The checks repeat [docs/testing.md](../testing.md).
+
+Every prompt assumes the project knowledge ([knowledge.md](knowledge.md)) is set and GitHub
+sync is on, so Lovable can read `docs/`. If a step goes wrong three times, stop re-prompting
+and look at what's actually happening (the stuck detector in `CLAUDE.md`).
+
+---
+
+## Step 0a: project, auth, database
+
+```text
+Set up Protégé as described in the project knowledge. Enable Lovable Cloud with Google
+sign-in only. Create the tables from "Data model" exactly, each with user_id defaulting to
+auth.uid() and row-level-security policies allowing select/insert/update/delete only where
+user_id = auth.uid(). Create empty pages for Sign-in, Setup, Teaching room, Exam results and
+Coach report, with simple routing between them and no other navigation. Don't build any AI
+features yet. Show me the SQL policies you created.
+```
+
+Checks (C):
+- [ ] Read every policy. Each table is restricted to `user_id = auth.uid()` for all four operations.
+- [ ] Sign in with Google works on the published URL.
+- [ ] Signed in as account B, none of account A's rows are visible.
+
+## Step 0b: the student-mind rules and the AI gateway, plus the lab page
+
+```text
+Create one plain TypeScript module with no framework imports that implements every rule in
+"Student mind rules" in the project knowledge (strength, simNow, buckets, reinforce,
+display quality, exam trace-back, XP, Mischief roll with an injectable random function,
+frontier), plus a function studentContext(...) that returns ONLY labels and studentText
+grouped as justLearned/confident/fuzzy/forgotten/unknownWords/frontier. Its type must have
+no field for keyFacts, sourceText, answers or commonMisconceptions. Write unit tests for every
+rule, including "Elephant never decays" and "studentContext never contains any keyFacts
+string".
+
+Then create one server-side llm module that calls the Lovable AI gateway, with
+complete(prompt, schema) that validates JSON (retry once) and stream(prompt) for streamed
+text, logging model, tokens and milliseconds for every call. No AI call may run in the
+browser.
+
+Finally add a hidden /lab page (not linked anywhere) where I can paste a system prompt and
+a user message, choose the model, run it through the llm module, and see the output and
+timing.
+```
+
+Checks (C):
+- [ ] The unit tests exist and pass. Ask Lovable to run them and show the result.
+- [ ] `/lab` returns a model answer, and the timing is logged.
+- [ ] The browser's network tab shows no call going straight to an AI provider.
+
+**Person B, while 0a and 0b run:** prepare the prompts and evals from
+[llm-prompts.md](llm-prompts.md). As soon as `/lab` works, run P1–P4 there and log the results.
+
+## Step 1: walking skeleton (thinnest path through the whole loop)
+
+```text
+Build the thinnest end-to-end path, using the prompt texts in docs/lovable/llm-prompts.md
+verbatim:
+1. Setup: a textarea + "Build syllabus" calls server function `ingest` (Prompt 0), validates
+   the result (8-15 concepts, unique ids, prereqs only known ids, no cycles) and saves it.
+   Show the concept labels. Then a "Start teaching" button creates a student (persona Sam,
+   memory Elephant) and a teaching session.
+2. Teaching room: a plain chat. Sending a message calls `assess` (Prompt 1), which saves the
+   teacher turn and writes beliefs following the rules in the project knowledge; then calls
+   `student-reply` (Prompt 2) built ONLY from studentContext, streams the reply and saves it.
+   Show the beliefs as a simple list for now (label, quality, studentText).
+3. A "Take the exam" button calls `exam`, which for each question uses the code gating from
+   the project knowledge (canned answers make no AI call), phrases the rest with Prompt 3a and
+   grades with Prompt 3b. Show score and per-question rows with a link that scrolls the chat
+   to traceTurnId.
+```
+
+Checks (C):
+- [ ] Pasting [demo-material.md](demo-material.md) gives 8–15 concepts.
+- [ ] One message creates a teacher turn, beliefs and a streamed student reply that starts with a teach-back.
+- [ ] The `student-reply` request contains no keyFacts text. Check the server log or ask Lovable to print the prompt in `/lab`.
+- [ ] An untaught question answers "I haven't learned that yet", with no AI call logged.
+- [ ] A taught question is graded, and its link scrolls to the right turn.
+
+## Step 2: the real teaching room
+
+```text
+Turn the Teaching room into the two-pane layout from the project knowledge (and the Stitch
+export in design/ if present): chat on the left, a force-directed "web of ideas" on the
+right (suggestion: react-force-graph-2d). Every syllabus concept is a node; untaught ones
+are fog (grey dashed outline). Colour comes from displayQuality, opacity from strength;
+faint edges for prereqs, solid edges for the student's own links. After `assess` returns,
+update the touched nodes immediately, before the student reply streams. Add the "Reveal
+hidden misconceptions" toggle, a legend, the "syllabus uncovered" ring, the brain health bar
+and XP in the header. When an assessor result includes `corrects`, flip the node with a
+short animation and show "+25 Bug caught". Add Setup's persona cards for Pip (6) and Sam
+(12) and the memory-mode control.
+```
+
+Checks (C):
+- [ ] The nodes change colour before the student reply starts.
+- [ ] "Neurons pass signals across the gap" produces a misconception that displays green, and the reveal toggle shows it.
+- [ ] A real correction flips it, with the animation and "+25 Bug caught". "No, that's wrong" alone does not flip it.
+- [ ] Pip turns undefined jargon into a purple node and asks about it.
+- [ ] A refresh keeps the beliefs and the chat.
+
+## Step 3: full exam screen
+
+```text
+Build the Exam results screen: big score, one row per question with the student's answer,
+a status chip (Correct / Wrong / Never taught / Forgot) and for wrong rows a "Show where this
+came from" link that opens the Teaching room, highlights the concept's node and scrolls the
+chat to traceTurnId. A misconception exposed only by the exam earns no XP.
+```
+
+Checks (C):
+- [ ] The score equals the number of correct rows.
+- [ ] Every wrong row's link lands on the turn that caused it.
+
+## Step 4: coach report
+
+```text
+Add the `coach` server function using Prompt 4 and the Coach report screen: a summary strip
+(vague turns, jargon words, missed misconceptions), three lists whose items link to their
+turn, and up to 3 tips. Trigger it from "End session" and from the exam screen.
+```
+
+Checks (C):
+- [ ] It lists the vague demo line, any jargon and the missed misconceptions, and each links to its turn.
+
+## Step 5: add-ons (in order; stop wherever time runs out)
+
+5a. **Forgetting:**
+```text
+Make memory modes real: Goldfish and Normal decay using the strength rules; nodes fade
+by opacity; the student reply prompt receives fuzzy and forgotten beliefs from studentContext so the
+student hedges and re-asks. Add the time slider ("1 real minute = 1 sim-day") and a
+"Skip 3 days" button that adds 3 to offset_days.
+```
+Checks: with Goldfish memory, a skip fades nodes, the student re-asks, and the exam says "I forget". Elephant never fades.
+
+5b. **Mischief:**
+```text
+Add the Mischief toggle on Setup. Roll in code per assess call; pass "apply" to the assessor
+when on and roll < 0.25.
+```
+Check: over about 8 accurate turns, about 2 misconceptions marked "mischief:" appear.
+
+5c. **XP polish:** XP events and counters as in the rules.
+
+5d. **PDF upload:** extract the text in the browser and feed it to `ingest`.
+
+5e. **More personas:** Alex (16) and Dr Sceptic, using the voices in `llm-prompts.md`.
+
+## Step 6: demo freeze (nothing new after this)
+
+```text
+Add a way to seed two demo students under my account: one fresh Sam on the brain material,
+and one Sam already taught 6 concepts with one uncaught misconception and Goldfish memory.
+No other changes.
+```
+
+Checks: run the 90-second script on the demo laptop, record the backup video, and confirm credits are left for at least 3 rehearsals.
